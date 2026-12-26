@@ -1,0 +1,25 @@
+name = "target_pebbling"
+defaultTargets = ["TargetPebbling"]
+
+[[lean_lib]]
+name = "TargetPebbling"
+srcDir = "Proofs"
+# Preserve the original Lean files, which use traditional imports.
+allowNonModules = true
+moreLeanArgs = ["-DwarningAsError=true"]
+roots = [
+  "Balance", "CoreGraph", "Ends", "FBridge", "FCore", "FDegree",
+  "FDistance", "FEnds", "FGrowth", "FLegal", "FLimit", "FLower",
+  "FMain", "FReal", "FResults", "FRoad", "FSite", "FSplit",
+  "FThreshold", "FUpper", "Final", "GCore", "GDegree", "GDistance",
+  "GEnds", "GGrowth", "GLegal", "GLimit", "GLower", "GMain",
+  "GReal", "GResults", "GRoad", "GSite", "GSplit", "GThreshold",
+  "GUpper", "Legal", "Lower", "Miss", "PGame", "PGrid",
+  "PNumbers", "PTarget", "PTwelve", "Road", "Site", "Split",
+  "SplitTarget", "Upper"
+]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

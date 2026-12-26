@@ -1,0 +1,22 @@
+# Local toolchains, dependencies and build results
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local settings and Finder metadata
+.DS_Store
+._*
+.idea/
+.vscode/
+.env
+.env.*
+*.swp
+*.bak
+*.log
+*.zip

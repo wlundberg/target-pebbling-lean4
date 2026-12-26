@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use this Lean 4 formalization, please cite this repository and
+  include the commit identifier. The software is licensed under MIT.
+  The documentation and data are licensed under CC BY 4.0.
+  See LICENSE for the scope of each license.
+type: software
+title: "A counterexample to the target pebbling conjecture — Lean 4 formalization"
+authors:
+  - family-names: "Lundberg"
+    given-names: "William"
+    affiliation: "Independent Researcher, Sweden"
+repository-code: "https://github.com/wlundberg/target-pebbling-lean4"
+url: "https://github.com/wlundberg/target-pebbling-lean4"
+# The license field describes the software. Documentation and data use CC-BY-4.0.
+license: MIT
+abstract: >-
+  Lean 4 formalization of a counterexample to the target pebbling conjecture
+  and its strong form. The proofs include a graph on 92 vertices and three
+  infinite families of counterexamples. In the nine-source family, the lower
+  limit of the ratio of the split and stacked thresholds is at least 18/17.
+keywords:
+  - graph pebbling
+  - target pebbling conjecture
+  - strong target conjecture
+  - graph theory
+  - Lean 4
+  - formal verification
+  - combinatorics

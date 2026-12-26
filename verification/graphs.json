@@ -1,0 +1,143 @@
+{
+  "graph_json_match": true,
+  "graphs": [
+    {
+      "connected": true,
+      "d": 15,
+      "degrees": {
+        "37": 2,
+        "44": 12,
+        "61": 840,
+        "62": 12,
+        "68": 48
+      },
+      "diameter": 16,
+      "dual_weights": 12,
+      "eccentricities": {
+        "10": 120,
+        "11": 120,
+        "12": 120,
+        "13": 120,
+        "14": 120,
+        "15": 120,
+        "16": 122,
+        "9": 72
+      },
+      "edges": 27925,
+      "label_pairs": 1296,
+      "lower": 136771,
+      "max_charge": 262143,
+      "order": 914,
+      "predecessor_pairs": 1369,
+      "radius": 9,
+      "reduced": false,
+      "required": 262144,
+      "upper": 133811
+    },
+    {
+      "connected": true,
+      "d": 14,
+      "degrees": {
+        "37": 2,
+        "44": 12,
+        "61": 780,
+        "62": 12,
+        "68": 48
+      },
+      "diameter": 15,
+      "dual_weights": 12,
+      "eccentricities": {
+        "10": 120,
+        "11": 120,
+        "12": 120,
+        "13": 120,
+        "14": 120,
+        "15": 122,
+        "8": 12,
+        "9": 120
+      },
+      "edges": 26095,
+      "label_pairs": 1296,
+      "lower": 68377,
+      "max_charge": 131054,
+      "order": 854,
+      "predecessor_pairs": 1369,
+      "radius": 8,
+      "reduced": false,
+      "required": 131072,
+      "upper": 68095
+    },
+    {
+      "connected": true,
+      "d": 14,
+      "degrees": {
+        "25": 2,
+        "28": 12,
+        "37": 468,
+        "38": 12,
+        "44": 24
+      },
+      "diameter": 15,
+      "dual_weights": 12,
+      "eccentricities": {
+        "10": 72,
+        "11": 72,
+        "12": 72,
+        "13": 72,
+        "14": 72,
+        "15": 74,
+        "8": 12,
+        "9": 72
+      },
+      "edges": 9607,
+      "label_pairs": 576,
+      "lower": 68377,
+      "max_charge": 131054,
+      "order": 518,
+      "predecessor_pairs": 625,
+      "radius": 8,
+      "reduced": true,
+      "required": 131072,
+      "upper": 67087
+    },
+    {
+      "arm_splits": 2313,
+      "connected": true,
+      "d": 9,
+      "degrees": {
+        "10": 69,
+        "11": 3,
+        "13": 9,
+        "14": 3,
+        "15": 6,
+        "7": 2
+      },
+      "diameter": 10,
+      "directed_edge_checks": 8874,
+      "dual_weights": 9,
+      "eccentricities": {
+        "10": 26,
+        "6": 12,
+        "7": 18,
+        "8": 18,
+        "9": 18
+      },
+      "edges": 493,
+      "end_distances": 18,
+      "end_routes": 15,
+      "lane_entries": 828,
+      "lane_tokens": 512,
+      "losing_mass": 2160,
+      "lower": 2161,
+      "max_charge": 4080,
+      "order": 92,
+      "pairs": 1034,
+      "pile": 240,
+      "predecessor_pairs": 49,
+      "radius": 6,
+      "required": 4096,
+      "triples": 525825,
+      "upper": 2159
+    }
+  ]
+}
