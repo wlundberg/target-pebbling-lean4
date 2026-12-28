@@ -1,0 +1,25 @@
+name: Check documentation links
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 6 1 * *' # First day of each month at 06:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check files, headings and Lean declarations
+        run: python3 -B .github/scripts/check_links.py
+      - name: Check external links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 -B .github/scripts/check_links.py --external

@@ -60,6 +60,8 @@ This verifies [SHA256SUMS](SHA256SUMS), compares the recorded proof inputs with 
 
 The [quick workflow](.github/workflows/verify.yml) runs these checks on pushes and pull requests. In a Git checkout, run `python3 -B checks/check_release.py --check-tracked` to reproduce the workflow locally. The extra flag checks that the manifest lists every tracked file except `SHA256SUMS` itself.
 
+A separate [link check](.github/workflows/links.yml) validates file links, headings and theorem references on pushes and pull requests. It also checks external URLs monthly and when you select **Actions → Check documentation links → Run workflow**.
+
 ### Lean 4.36.0 Formalization
 
 Install [elan](https://github.com/leanprover/elan) and Git. The [toolchain file](lean-toolchain) selects Lean 4.36.0, and the [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. The initial setup requires network access.
@@ -102,7 +104,7 @@ The recorded proofs use only `propext`, `Classical.choice` and `Quot.sound`. Lea
 ## Layout
 
 ```text
-.github/workflows/   Quick checks and full Lean proof replay
+.github/workflows/   Quick checks, full Lean proof replay and documentation links
 Proofs/              Lean sources for the constructions and the general game
 checks/              Lean audit, Python verification scripts and Nanoda settings
 data/                Graph data for the 914-vertex example
