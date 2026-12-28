@@ -56,7 +56,7 @@ python3 -B checks/check_release.py
 
 This verifies [SHA256SUMS](SHA256SUMS), compares the recorded proof inputs with the sources and reconstructs the graphs on 92, 518, 854 and 914 vertices. The [finite checks](verification/graphs.json) cover distances, weights and all 3,412 pairs of possible last moves across the four graphs. The Lean proofs are independent of the Python calculations and the [graph data](data/graph.json).
 
-[GitHub Actions](.github/workflows/verify.yml) runs these checks on pushes and pull requests. In a Git checkout, run `python3 -B checks/check_release.py --check-tracked` to reproduce the workflow locally. The extra flag checks that the manifest lists every tracked file except `SHA256SUMS` itself.
+The [quick workflow](.github/workflows/verify.yml) runs these checks on pushes and pull requests. In a Git checkout, run `python3 -B checks/check_release.py --check-tracked` to reproduce the workflow locally. The extra flag checks that the manifest lists every tracked file except `SHA256SUMS` itself.
 
 ### Lean 4.36.0 Formalization
 
@@ -72,7 +72,11 @@ lake env lean Proofs/PTarget.lean
 
 ### Independent Proof Replay
 
-For an optional independent check, run the full audit after building the Mathlib dependencies. It requires Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
+The [full replay workflow](.github/workflows/lean.yml) runs on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. It rebuilds the proofs and compares dependency revisions, input hashes, theorem declarations and axioms with the saved record. Documentation-only changes run just the quick checks.
+
+To start a replay manually, open [Actions → Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml), select **Run workflow**, choose the branch and confirm. This requires write access to the repository.
+
+To run the full audit locally, first build the Mathlib dependencies. The audit requires Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
 
 | Executable | Tested build | Purpose |
 | :--- | :--- | :--- |
@@ -96,7 +100,7 @@ The recorded proofs use only `propext`, `Classical.choice` and `Quot.sound`. Lea
 ## Layout
 
 ```text
-.github/workflows/   Automated verification of files, records and finite examples
+.github/workflows/   Quick checks and full Lean proof replay
 Proofs/              Lean sources for the constructions and the general game
 checks/              Lean audit, Python verification scripts and Nanoda settings
 data/                Graph data for the 914-vertex example

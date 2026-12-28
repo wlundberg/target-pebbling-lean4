@@ -1,0 +1,74 @@
+name: Full Lean proof replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths: &lean-inputs
+      - 'Proofs/**'
+      - 'checks/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lakefile.lean'
+      - 'lake-manifest.json'
+      - 'verification/lean.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths: *lean-inputs
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Lean kernel, Lean4Lean and Nanoda
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the checkout and saved proof record
+        run: python3 -B checks/check_release.py --check-tracked
+
+      - name: Install the pinned Lean toolchain and independent checkers
+        shell: bash
+        run: |
+          version=4.36.0
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v$version"
+          cd "$RUNNER_TEMP"
+          archive="lean-$version-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/$archive"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $archive" | sha256sum --check
+          tar --zstd -xf "$archive"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the pinned dependencies and cache the imported Mathlib modules
+        shell: bash
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          lean --version
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Proofs/*.lean checks/*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+
+      - name: Compile every proof, audit axioms and replay the proof terms
+        run: python3 -B checks/verify_lean.py
+
+      - name: Compare the fresh audit with the saved proof record
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+
+          saved = json.loads(Path("verification/lean.json").read_text())
+          fresh = json.loads(Path(".lake/verification/lean.json").read_text())
+          # Binary digests and timings depend on the platform.
+          for field in ("package_revisions", "sha256", "audited_declarations", "declaration_modules", "axioms"):
+              if fresh[field] != saved[field]:
+                  raise SystemExit(f"Proof record mismatch in {field}")
+          print("Dependency revisions, proof inputs, theorems and axioms match.")
+          print("Proof export SHA-256:", fresh["external_checkers"]["uncompressed_sha256"])
