@@ -60,7 +60,7 @@ This verifies [SHA256SUMS](SHA256SUMS), compares the recorded proof inputs with 
 
 The [quick workflow](.github/workflows/verify.yml) runs these checks on pushes and pull requests. In a Git checkout, run `python3 -B checks/check_release.py --check-tracked` to reproduce the workflow locally. The extra flag checks that the manifest lists every tracked file except `SHA256SUMS` itself.
 
-A separate [link check](.github/workflows/links.yml) validates file links, headings and theorem references on pushes and pull requests. It also checks external URLs monthly and when you select **Actions → Check documentation links → Run workflow**.
+A separate [link check](.github/workflows/links.yml) validates file links, headings and theorem references on pushes and pull requests. It also checks external URLs every Monday and when you select **Actions → Check documentation links → Run workflow**.
 
 ### Lean 4.36.0 Formalization
 

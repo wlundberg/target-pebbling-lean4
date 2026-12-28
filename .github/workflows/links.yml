@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: '23 6 1 * *' # First day of each month at 06:23 UTC
+    - cron: '23 6 * * 1' # Mondays at 06:23 UTC
   workflow_dispatch:
 
 permissions:
