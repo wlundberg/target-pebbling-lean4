@@ -56,6 +56,8 @@ python3 -B checks/check_release.py
 
 This verifies [SHA256SUMS](SHA256SUMS), compares the recorded proof inputs with the sources and reconstructs the graphs on 92, 518, 854 and 914 vertices. The [finite checks](verification/graphs.json) cover distances, weights and all 3,412 pairs of possible last moves across the four graphs. The Lean proofs are independent of the Python calculations and the [graph data](data/graph.json).
 
+[GitHub Actions](.github/workflows/verify.yml) runs these checks on pushes and pull requests. In a Git checkout, run `python3 -B checks/check_release.py --check-tracked` to reproduce the workflow locally. The extra flag checks that the manifest lists every tracked file except `SHA256SUMS` itself.
+
 ### Lean 4.36.0 Formalization
 
 Install [elan](https://github.com/leanprover/elan) and Git. The [toolchain file](lean-toolchain) selects Lean 4.36.0, and the [Lake manifest](lake-manifest.json) pins Mathlib and its dependencies. The initial setup requires network access.
@@ -72,12 +74,14 @@ lake env lean Proofs/PTarget.lean
 
 For an optional independent check, run the full audit after building the Mathlib dependencies. It requires Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
 
-| Executable | Purpose |
-| :--- | :--- |
-| `leanchecker` | Replay `PTarget` in a fresh Lean kernel. |
-| [`leanexport`](https://github.com/leanprover/lean4export) | Export the 266 theorems and their dependencies. |
-| [`lean4lean`](https://github.com/digama0/lean4lean) | Check the exported proof terms in Lean4Lean. |
-| [`nanoda_bin`](https://github.com/ammkrn/nanoda_lib) | Check the same export with [Nanoda’s axiom policy](checks/nanoda.json). |
+| Executable | Tested build | Purpose |
+| :--- | :--- | :--- |
+| `leanchecker` | Lean 4.36.0 ([`611c117`](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)) | Replay `PTarget` in a fresh Lean kernel. |
+| `leanexport` | lean4export 3.1.0, format 3.1.0 | Export the 266 theorems and their dependencies. |
+| `lean4lean` | `lean4-bundle-4.35` ([`456abe5`](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f)) | Check the exported proof terms in Lean4Lean. |
+| `nanoda_bin` | Nanoda 0.4.17 ([`4c544ed`](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27)) | Check the same export with [Nanoda’s axiom policy](checks/nanoda.json). |
+
+These are the tools bundled with Lean 4.36.0 on macOS (arm64). The [Lean build configuration](https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt#L1043-L1083) specifies the Lean4Lean and Nanoda revisions. The `tool_sha256` field in the [verification record](verification/lean.json) identifies the exact binaries used.
 
 ```bash
 python3 -B checks/verify_lean.py
@@ -85,11 +89,14 @@ python3 -B checks/verify_lean.py
 
 The audit compiles the sources in a temporary directory, checks the theorem inventory and axiom dependencies, and runs all four tools. It writes a new record to `.lake/verification/lean.json` and preserves the [supplied record](verification/lean.json). To reuse an existing directory of built Lake packages, set `MATHLIB_PACKAGES` to its path.
 
+If Git or package metadata is unavailable, the audit warns and records `null` for each unconfirmed dependency revision. For packages it can check, the audit stops on a revision mismatch or a change to tracked Lean sources or build files.
+
 The recorded proofs use only `propext`, `Classical.choice` and `Quot.sound`. Lean4Lean and Nanoda count declarations differently but check the same export. Checking the formal definitions against the published conjectures remains a separate mathematical judgment.
 
 ## Layout
 
 ```text
+.github/workflows/   Automated verification of files, records and finite examples
 Proofs/              Lean sources for the constructions and the general game
 checks/              Lean audit, Python verification scripts and Nanoda settings
 data/                Graph data for the 914-vertex example

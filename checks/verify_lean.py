@@ -350,6 +350,11 @@ def main():
     t0 = time.monotonic()
     files = snapshot()
     dependencies = revisions()
+    unverified = sorted(name for name, revision in dependencies.items() if revision is None)
+    if unverified:
+        print("Warning: could not confirm dependency revisions for " + ", ".join(unverified)
+              + ". Install Git and use package checkouts with Git metadata to verify them.",
+              file=sys.stderr, flush=True)
     with tempfile.TemporaryDirectory(prefix="pebbling-") as directory:
         tmp = Path(directory).resolve()
         modules, order, code, lines = prepare(files, tmp)

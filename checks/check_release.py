@@ -4,6 +4,7 @@ Python 3.10+ standard library. Run verify_lean.py for a new proof replay.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -29,6 +30,14 @@ def verify_files():
         require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"File changed: {name}")
         sums[name] = digest
     return sums
+
+
+def verify_tracked(sums):
+    files = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    tracked = set(files.decode("utf-8").split("\0")[:-1]) - {"SHA256SUMS"}
+    require(tracked == sums.keys(),
+            f"Missing from SHA256SUMS: {sorted(tracked - sums.keys())}. "
+            f"Unexpected entries: {sorted(sums.keys() - tracked)}.")
 
 
 def verify_record(sums):
@@ -82,7 +91,13 @@ def verify_graphs():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-tracked", action="store_true",
+                        help="Require a checksum for every other file tracked by Git.")
+    args = parser.parse_args()
     sums = verify_files()
+    if args.check_tracked:
+        verify_tracked(sums)
     modules, theorems = verify_record(sums)
     print(f"Verified {len(sums)} hashes and the record for {modules} modules, {theorems} theorems.")
     verify_graphs()

@@ -1872,7 +1872,7 @@
     "nanoda_exit": 0,
     "ran_live": true,
     "replay": "PTarget --fresh",
-    "seconds": 87.153,
+    "seconds": 243.741,
     "uncompressed_sha256": "6c6b1a87ac119d64c9e42c1be8dd63dd95b42693a7572de3d892d1c157ebc299"
   },
   "family_declarations": [
@@ -2085,7 +2085,7 @@
   ],
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lean_warnings": 0,
-  "live_audit_seconds": 143.469,
+  "live_audit_seconds": 426.559,
   "nanoda_version": "nanoda_bin 0.4.17",
   "package_revisions": {
     "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
@@ -2215,7 +2215,7 @@
     "Proofs/Upper.lean": "5141354fb096ed28a652a966a7a18c37a859ff55d454472716c1ebb43c16a0f1",
     "checks/TargetPebblingAudit.lean": "2719556bc8f48f1a1c0a155b1fa1ad59031ac721d2c7d4ed74f54bea36979fff",
     "checks/nanoda.json": "c6b8086a00206b95002ea3e62acca7d1e1a3896fdf3632a0e11ebf953d7dc35d",
-    "checks/verify_lean.py": "2f593a276d16b6ff116df1edf4f981ffb1bc6c1f2e58a7b59f223bd3dba2798b",
+    "checks/verify_lean.py": "9aec09099bd0d24d84cb908405bab6e9836f15d5c4d1105e097e448365941146",
     "lake-manifest.json": "710ebbfecf70a9bdde1a1e9550c805c579adae7b6470595989d2f75ed09cb9ca",
     "lakefile.toml": "ad3f9f08b7dc6cbbcf02eb919829711fe6f2685effed9f26b0bbfcb11396b27a",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
@@ -2228,5 +2228,5 @@
     "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
   },
   "total_lean_files_scanned": 51,
-  "verified_at_utc": "2026-12-26T17:50:34.247736+00:00"
+  "verified_at_utc": "2026-12-28T20:26:43.216891+00:00"
 }

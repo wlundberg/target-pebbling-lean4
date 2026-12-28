@@ -9,6 +9,7 @@ title: "A counterexample to the target pebbling conjecture — Lean 4 formalizat
 authors:
   - family-names: "Lundberg"
     given-names: "William"
+    orcid: "https://orcid.org/0009-0006-9220-1484"
     affiliation: "Independent Researcher, Sweden"
 repository-code: "https://github.com/wlundberg/target-pebbling-lean4"
 url: "https://github.com/wlundberg/target-pebbling-lean4"
