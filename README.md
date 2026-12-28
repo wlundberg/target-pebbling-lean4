@@ -1,20 +1,26 @@
 # A counterexample to the target pebbling conjecture
 
-William Lundberg · Independent Researcher, Sweden
+William Lundberg · Independent researcher
 
-[Hexagon v2](https://hexagonmath.org/2612.08613v2) · [Paper (PDF)](https://hexagonmath.org/pdf/2612.08613v2) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
+[Hexagon v2](https://hexagonmath.org/2612.08613v2) · [Paper (PDF)](https://hexagonmath.org/pdf/2612.08613v2) · [Interactive graph](https://wlundberg.github.io/target-pebbling-conjecture/) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
 
-This repository contains the Lean 4.36.0 formalization of the counterexample and its generalizations. The proof guide maps the paper’s 21 numbered results to 266 public theorems in 50 modules.
+This repository contains a Lean 4 formalization disproving the target pebbling conjecture and its strong form. The results include a 92-vertex counterexample and three infinite families of counterexamples.
 
-Version 2 adds a drawing of the 92-vertex graph (Figure 5) and clarifies the construction and delivery argument. The same [Lean proof release v1.0.0](https://github.com/wlundberg/target-pebbling-lean4/releases/tag/v1.0.0) covers both [version 1](https://hexagonmath.org/2612.08613v1) and version 2.
+The formalization covers all 21 numbered results in the paper and contains 266 public theorems across 50 modules. The proofs were verified using Lean 4.36.0.
 
-On a finite connected graph, a pebbling move removes two pebbles from a vertex and places one on a neighbor. The threshold for a target is the least number of pebbles that guarantees success from every initial placement. Herscovici, Hester, and Hurlbert conjectured that for each positive target size, some target concentrated on one vertex attains the largest threshold. The conjecture fails for two pebbles.
+## The Counterexample
 
-On a connected simple graph $G$ with **92 vertices, 493 edges and diameter 10**, every configuration of 2,159 pebbles can deliver two pebbles to any prescribed vertex. Yet from a configuration of 2,160 pebbles, with 240 at each of nine sources, no sequence of moves can place one pebble on each of two specified vertices $X$ and $Y$ simultaneously. For the split target $D=e_X+e_Y$, this gives
+On a finite connected graph, a pebbling move removes two pebbles from a vertex and places one on a neighbor. A target specifies a minimum number of pebbles for each vertex. Its size is the sum of these requirements. To reach the target, all requirements must hold at the same time.
 
-$$\pi_2(G) \le 2{,}159 < 2{,}161 \le \pi(G,D) \le \pi(G,2).$$
+The threshold for a target is the least number of pebbles that guarantees success from every initial placement. Herscovici, Hester, and Hurlbert conjectured that for each positive target size, some target concentrated on one vertex attains the largest threshold. The conjecture fails even for targets of size two.
 
-Here $\pi_2(G)$ is the largest threshold for a stack of two pebbles on one vertex, $\pi(G,D)$ is the threshold for $D$, and $\pi(G,2)$ is the largest threshold over all two-pebble targets.
+Let $G = J_9$ be the connected simple graph in Figure 5 of the paper. It has **92 vertices, 493 edges and diameter 10**. From every placement of 2,159 pebbles on $G$, two pebbles can be delivered to any prescribed vertex.
+
+Now place 240 pebbles at each of the nine sources and none elsewhere. Even with 2,160 pebbles, no sequence of moves can place one pebble on each of the two specified vertices $X$ and $Y$ simultaneously. Guaranteeing delivery to this split target $E_9=e_X+e_Y$ therefore requires at least 2,161 pebbles.
+
+$$\pi_2(J_9) \le 2{,}159 < 2{,}161 \le \pi(J_9,E_9) \le \pi(J_9,2).$$
+
+In this inequality from Corollary 6.6, $\pi_2(J_9)$ is the largest threshold for a stack of two pebbles on one vertex, $\pi(J_9,E_9)$ is the threshold for the split target, and $\pi(J_9,2)$ is the largest threshold over all two-pebble targets.
 
 ## Main Results
 
@@ -34,13 +40,15 @@ For the definitions of a move, a successful delivery and the pebbling thresholds
 
 In the nine-source family, the lower limit of the ratio of the split and stacked thresholds is at least $18/17$. The minimum order, minimum diameter and exact supremum are left undetermined.
 
+**Paper versions.** Version 2 adds Figure 5 and clarifies the construction and delivery argument. The same [Lean proof release v1.0.0](https://github.com/wlundberg/target-pebbling-lean4/releases/tag/v1.0.0) covers both [version 1](https://hexagonmath.org/2612.08613v1) and version 2.
+
 ## Verification
 
-Run the commands below from the directory containing this README.
+To check the proofs directly, start with [the Lean build](#lean-4360-formalization). Table S2 in the proof guide maps the paper’s numbered results to their Lean declarations. Run all commands from the directory containing this README.
 
 ### Files and Finite Examples
 
-The offline check requires Python 3.10 or later and uses only the standard library.
+The offline check validates the files, saved verification record and finite examples without running Lean. It requires Python 3.10 or later and uses only the standard library.
 
 ```bash
 python3 -B checks/check_release.py
@@ -58,11 +66,11 @@ lake build
 lake env lean Proofs/PTarget.lean
 ```
 
-The build treats Lean warnings as errors. The last command prints the axiom dependencies of the refutation and the extremal lower bound.
+`lake build` checks the proofs in all 50 modules and treats Lean warnings as errors. The last command prints the axiom dependencies of the refutation and the extremal lower bound.
 
 ### Independent Proof Replay
 
-The full audit requires the built Mathlib dependencies, Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
+For an optional independent check, run the full audit after building the Mathlib dependencies. It requires Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
 
 | Executable | Purpose |
 | :--- | :--- |
@@ -103,4 +111,4 @@ The [MIT License](LICENSE) covers the Lean sources, Python scripts and project c
 
 ## AI Declaration
 
-William Lundberg initiated and directed this research, with assistance from AI tools in developing the counterexample and its proof. The author takes full responsibility for this paper and its supplementary materials.
+I initiated and directed this research. I used AI tools to help develop the counterexample and its proof. I take full responsibility for the paper and its supplementary materials.
