@@ -2,9 +2,11 @@
 
 William Lundberg · Independent Researcher, Sweden
 
-[Preprint on Hexagon](https://hexagonmath.org/2612.08613v1) · [Paper PDF](https://hexagonmath.org/pdf/2612.08613v1) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
+[Hexagon v2](https://hexagonmath.org/2612.08613v2) · [Paper (PDF)](https://hexagonmath.org/pdf/2612.08613v2) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
 
 This repository contains the Lean 4.36.0 formalization of the counterexample and its generalizations. The proof guide maps the paper’s 21 numbered results to 266 public theorems in 50 modules.
+
+Version 2 adds a drawing of the 92-vertex graph (Figure 5) and clarifies the construction and delivery argument. The same [Lean proof release v1.0.0](https://github.com/wlundberg/target-pebbling-lean4/releases/tag/v1.0.0) covers both [version 1](https://hexagonmath.org/2612.08613v1) and version 2.
 
 On a finite connected graph, a pebbling move removes two pebbles from a vertex and places one on a neighbor. The threshold for a target is the least number of pebbles that guarantees success from every initial placement. Herscovici, Hester, and Hurlbert conjectured that for each positive target size, some target concentrated on one vertex attains the largest threshold. The conjecture fails for two pebbles.
 
