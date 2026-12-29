@@ -4,7 +4,7 @@ William Lundberg · Independent researcher
 
 [![Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml)
 
-[Hexagon v2](https://hexagonmath.org/2612.08613v2) · [Paper (PDF)](https://hexagonmath.org/pdf/2612.08613v2) · [Interactive graph](https://wlundberg.github.io/target-pebbling-conjecture/) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
+[Hexagon v2](https://hexagonmath.org/2612.08613v2) · [Paper (PDF)](https://hexagonmath.org/pdf/2612.08613v2) · [Interactive graph](https://wlundberg.github.io/graphs/j9/) · [Lean proof guide](docs/guide-to-the-lean-proofs.pdf)
 
 This repository contains a Lean 4 formalization disproving the target pebbling conjecture and its strong form. The results include a 92-vertex counterexample and three infinite families of counterexamples.
 
