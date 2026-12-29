@@ -1,0 +1,33 @@
+name: Archive Lean verification
+
+on:
+  workflow_run:
+    workflows: ['Full Lean proof replay']
+    branches: [main]
+    types: [in_progress, completed]
+
+permissions: {}
+
+jobs:
+  archive:
+    if: >-
+      github.repository == 'wlundberg/target-pebbling-lean4' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.path == '.github/workflows/lean.yml' &&
+      contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      # Use only the publisher from the default branch. Never run PR code or artifact contents.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Record the outcome and any fresh audit on verification-history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B .github/scripts/archive_lean.py

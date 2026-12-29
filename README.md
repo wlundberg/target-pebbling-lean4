@@ -76,7 +76,9 @@ lake env lean Proofs/PTarget.lean
 
 ### Independent Proof Replay
 
-The [full replay workflow](.github/workflows/lean.yml) runs on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. It rebuilds the proofs and compares dependency revisions, input hashes, theorem declarations and axioms with the saved record. Documentation-only changes run just the quick checks.
+The [full replay workflow](.github/workflows/lean.yml) runs on the first day of each month at 04:37 UTC and on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. It rebuilds the proofs and compares dependency revisions, input hashes, theorem declarations and axioms with the saved record. Documentation-only changes run just the quick checks.
+
+The [archive workflow](.github/workflows/archive.yml) records main-branch replays on the separate `verification-history` branch. Each completed run has an outcome in `runs/<run-id>-<attempt>.json`. A successful run includes its fresh Lean audit. The file `status.json` tracks the latest run, including incomplete and failed attempts. The original [supplied record](verification/lean.json) stays unchanged.
 
 To start a replay manually, open [Actions → Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml), select **Run workflow**, choose the branch and confirm. This requires write access to the repository.
 
