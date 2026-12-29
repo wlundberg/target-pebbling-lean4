@@ -37,10 +37,11 @@ class ArchiveTests(unittest.TestCase):
 
     def test_receipt(self):
         checks = dict(ran_live=True, leanchecker_fresh_exit=0, leanexport_exit=0,
-                      lean4lean_exit=0, nanoda_exit=0)
-        receipt = dict(external_checkers=checks, verified_at_utc="2026-12-29T14:59:00Z")
-        for exit_code, tampered in [(0, False), (0, True), (1, False)]:
-            checks["nanoda_exit"] = exit_code
+                      lean4lean_exit=0, nanoda_exit=0, leanchecker_paranoid_exit=0,
+                      con_leche_exit=0, con_ron_exit=0, con_leche_mode="verified", con_ron_mode="verified")
+
+        def download(fields, tampered=False):
+            receipt = dict(external_checkers=fields, verified_at_utc="2026-12-29T14:59:00Z")
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w") as z:
                 z.writestr("lean.json", json.dumps(receipt))
@@ -49,12 +50,17 @@ class ArchiveTests(unittest.TestCase):
                             digest="sha256:" + hashlib.sha256(blob).hexdigest())
             responses = [json.dumps({"artifacts": [artifact]}), blob + (b"x" if tampered else b"")]
             with patch.object(subprocess, "check_output", side_effect=responses):
-                run = archive.outcome(event())
-                if exit_code or tampered:
-                    with self.assertRaises(ValueError):
-                        archive.download_audit(run)
-                else:
-                    self.assertEqual(archive.download_audit(run), receipt)
+                return archive.download_audit(archive.outcome(event()))
+
+        self.assertEqual(download(checks)["external_checkers"], checks)
+        with self.assertRaises(ValueError):
+            download(checks, tampered=True)
+        for field in checks:
+            invalid = 1 if field.endswith("_exit") else "trusted"
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                download({**checks, field: invalid})
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                download({k: v for k, v in checks.items() if k != field})
 
     @patch.dict(os.environ, GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_GLOBAL=os.devnull)
     def test_delayed_and_duplicate_events(self):
@@ -72,6 +78,7 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(read(), pending)
             archive.publish(remote, failure, None)
             archive.publish(remote, archive.outcome(event()), {"example": 1})
+            self.assertEqual(read("last-success.json"), archive.outcome(event()))
             archive.publish(remote, archive.outcome(event(run_attempt=3)), {"example": 2})
             self.assertEqual(read(), failure)
             self.assertEqual(read("runs/101-1.json")["audit"], {"example": 1})
@@ -84,6 +91,11 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(git("rev-parse", archive.BRANCH), tip)
             self.assertEqual(read(), retry)
             self.assertEqual(read("runs/102-2.json")["audit"], {"example": 3})
+            archive.publish(remote, archive.outcome(event(3, None)), None)
+            archive.publish(remote, archive.outcome(event(3, "failure")), None)
+            archive.publish(remote, archive.outcome(event()), {"example": 1})
+            self.assertEqual(read()["conclusion"], "failure")
+            self.assertEqual(read("last-success.json"), retry)
 
 
 if __name__ == "__main__":

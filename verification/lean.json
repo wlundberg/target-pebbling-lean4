@@ -1850,6 +1850,12 @@
   },
   "escape_hits": 0,
   "external_checkers": {
+    "con_leche_declarations": 12295,
+    "con_leche_exit": 0,
+    "con_leche_mode": "verified",
+    "con_ron_declarations": 12295,
+    "con_ron_exit": 0,
+    "con_ron_mode": "verified",
     "export_metadata": {
       "exporter": {
         "name": "lean4export",
@@ -1867,12 +1873,13 @@
     "lean4lean_declarations": 12296,
     "lean4lean_exit": 0,
     "leanchecker_fresh_exit": 0,
+    "leanchecker_paranoid_exit": 0,
     "leanexport_exit": 0,
     "nanoda_declarations": 13266,
     "nanoda_exit": 0,
     "ran_live": true,
     "replay": "PTarget --fresh",
-    "seconds": 243.741,
+    "seconds": 137.243,
     "uncompressed_sha256": "6c6b1a87ac119d64c9e42c1be8dd63dd95b42693a7572de3d892d1c157ebc299"
   },
   "family_declarations": [
@@ -2085,7 +2092,7 @@
   ],
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lean_warnings": 0,
-  "live_audit_seconds": 426.559,
+  "live_audit_seconds": 218.595,
   "nanoda_version": "nanoda_bin 0.4.17",
   "package_revisions": {
     "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
@@ -2215,18 +2222,21 @@
     "Proofs/Upper.lean": "5141354fb096ed28a652a966a7a18c37a859ff55d454472716c1ebb43c16a0f1",
     "checks/TargetPebblingAudit.lean": "2719556bc8f48f1a1c0a155b1fa1ad59031ac721d2c7d4ed74f54bea36979fff",
     "checks/nanoda.json": "c6b8086a00206b95002ea3e62acca7d1e1a3896fdf3632a0e11ebf953d7dc35d",
-    "checks/verify_lean.py": "9aec09099bd0d24d84cb908405bab6e9836f15d5c4d1105e097e448365941146",
+    "checks/verify_lean.py": "24a10c5f125f5d687f1d72277caeead2b6987cf12ed3456cc4a926e683b2015f",
     "lake-manifest.json": "710ebbfecf70a9bdde1a1e9550c805c579adae7b6470595989d2f75ed09cb9ca",
     "lakefile.toml": "ad3f9f08b7dc6cbbcf02eb919829711fe6f2685effed9f26b0bbfcb11396b27a",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
   },
   "tool_sha256": {
+    "con-leche": "58dec62973c706787b42834f720f00b969f9862948bfc2b7ae6582e5fcb36c63",
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
     "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
     "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
     "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481",
     "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
     "nanoda_bin": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c"
   },
   "total_lean_files_scanned": 51,
-  "verified_at_utc": "2026-12-28T20:26:43.216891+00:00"
+  "verified_at_utc": "2026-12-29T16:19:52.920839+00:00"
 }
