@@ -46,8 +46,11 @@ def download_audit(run):
             raise ValueError("Unexpected audit archive")
         audit = json.loads(archive.read(entry))
     checks = audit["external_checkers"]
-    if checks["ran_live"] is not True or any(checks[k] != 0 for k in (
-            "leanchecker_fresh_exit", "leanexport_exit", "lean4lean_exit", "nanoda_exit")):
+    exits = ("leanchecker_fresh_exit", "leanexport_exit", "lean4lean_exit", "nanoda_exit",
+             "con_leche_exit", "con_ron_exit", "leanchecker_paranoid_exit")
+    if (checks.get("ran_live") is not True or
+            checks.get("con_leche_mode") != "verified" or checks.get("con_ron_mode") != "verified" or
+            any(type(checks.get(k)) is not int or checks[k] != 0 for k in exits)):
         raise ValueError("Missing successful proof checks")
     return audit
 
@@ -80,6 +83,11 @@ def publish(remote, run, audit):
             status = root / "status.json"
             if not status.exists() or order(run) > order(json.loads(status.read_text())):
                 save(status, run)
+            # Keep the last verified revision available even after a later attempt or log expiry.
+            if run["status"] == "completed" and run["conclusion"] == "success" and audit:
+                verified = root / "last-success.json"
+                if not verified.exists() or order(run) > order(json.loads(verified.read_text())):
+                    save(verified, run)
             if run["status"] == "completed":
                 records = root / "runs"
                 records.mkdir(exist_ok=True)

@@ -68,8 +68,10 @@ def verify_record(sums):
     checks = record["external_checkers"]
     require(checks["ran_live"] and checks["replay"] == "PTarget --fresh"
             and checks["exported_endpoints"] == len(names)
+            and checks["con_leche_mode"] == checks["con_ron_mode"] == "verified"
             and all(checks[c + "_exit"] == 0 for c in
-                    ("leanchecker_fresh", "leanexport", "lean4lean", "nanoda"))
+                    ("leanchecker_fresh", "leanexport", "lean4lean", "nanoda",
+                     "con_leche", "con_ron", "leanchecker_paranoid"))
             and record["escape_hits"] == record["lean_warnings"] == 0, "Incomplete audit")
     return len(modules), len(names)
 

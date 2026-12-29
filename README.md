@@ -76,13 +76,15 @@ lake env lean Proofs/PTarget.lean
 
 ### Independent Proof Replay
 
-The [full replay workflow](.github/workflows/lean.yml) runs on the first day of each month at 04:37 UTC and on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. It rebuilds the proofs and compares dependency revisions, input hashes, theorem declarations and axioms with the saved record. Documentation-only changes run just the quick checks.
+The [full replay workflow](.github/workflows/lean.yml) runs on the first day of each month at 04:37 UTC and on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. Documentation-only changes run just the quick checks.
 
-The [archive workflow](.github/workflows/archive.yml) records main-branch replays on the separate `verification-history` branch. Each completed run has an outcome in `runs/<run-id>-<attempt>.json`. A successful run includes its fresh Lean audit. The file `status.json` tracks the latest run, including incomplete and failed attempts. The original [supplied record](verification/lean.json) stays unchanged.
+**All six checks must pass.** The workflow rebuilds all 50 proof modules and replays them in a fresh Lean kernel. It then exports the 266 public theorems and their dependencies once. Four external checkers and a hardened build of Lean check the same export. The workflow compares the export digest, dependency revisions, input hashes, theorem declarations and axioms with the [saved audit](verification/lean.json).
+
+The [archive workflow](.github/workflows/archive.yml) records main-branch replays on the separate `verification-history` branch. Each completed attempt has a record in `runs/<run-id>-<attempt>.json`. Successful attempts include the fresh Lean audit. The file `status.json` tracks the latest run, including incomplete and failed attempts. The paper page cites the most recent successful verification, preserved in `last-success.json`.
 
 To start a replay manually, open [Actions → Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml), select **Run workflow**, choose the branch and confirm. This requires write access to the repository.
 
-To run the full audit locally, first build the Mathlib dependencies. The audit requires Python 3.10 or later and four executables in the Lean toolchain’s `bin` directory or on `PATH`.
+To run the full audit locally, first build the Mathlib dependencies. The audit requires Python 3.10 or later and the following tools from Lean 4.36.0. The exporter prepares the input for five of the six checks.
 
 | Executable | Tested build | Purpose |
 | :--- | :--- | :--- |
@@ -90,14 +92,17 @@ To run the full audit locally, first build the Mathlib dependencies. The audit r
 | `leanexport` | lean4export 3.1.0, format 3.1.0 | Export the 266 theorems and their dependencies. |
 | `lean4lean` | `lean4-bundle-4.35` ([`456abe5`](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f)) | Check the exported proof terms in Lean4Lean. |
 | `nanoda_bin` | Nanoda 0.4.17 ([`4c544ed`](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27)) | Check the same export with [Nanoda’s axiom policy](checks/nanoda.json). |
+| `con-leche` | [`b46cb0e`](https://github.com/leanprover/con-leche/tree/b46cb0e6138d975e657857526839a3c7d8a1df20) | Check the export in verified mode using a kernel written in Lean. |
+| `con-ron` | [`cb54c9a`](https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82) | Repeat the check in verified mode with the Rust port of con-leche. |
+| `leanchecker-paranoid` | Lean 4.36.0 | Replay the export with a hardened build of Lean’s kernel. |
 
-These are the tools bundled with Lean 4.36.0 on macOS (arm64). The [Lean build configuration](https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt#L1043-L1083) specifies the Lean4Lean and Nanoda revisions. The `tool_sha256` field in the [verification record](verification/lean.json) identifies the exact binaries used.
+The [Lean build configuration](https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt#L1043-L1151) specifies the bundled checkers. Each audit records the exact binaries in `tool_sha256`. The saved audit was produced on macOS (arm64) and GitHub Actions runs on Linux (x86-64).
 
 ```bash
 python3 -B checks/verify_lean.py
 ```
 
-The audit compiles the sources in a temporary directory, checks the theorem inventory and axiom dependencies, and runs all four tools. It writes a new record to `.lake/verification/lean.json` and preserves the [supplied record](verification/lean.json). To reuse an existing directory of built Lake packages, set `MATHLIB_PACKAGES` to its path.
+The audit compiles the sources in a temporary directory, checks the theorem inventory and axiom dependencies, and runs all six checks. It writes a new record to `.lake/verification/lean.json` and preserves the [supplied record](verification/lean.json). To reuse an existing directory of built Lake packages, set `MATHLIB_PACKAGES` to its path.
 
 If Git or package metadata is unavailable, the audit warns and records `null` for each unconfirmed dependency revision. For packages it can check, the audit stops on a revision mismatch or a change to tracked Lean sources or build files.
 

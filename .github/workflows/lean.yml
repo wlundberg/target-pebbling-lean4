@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   replay:
-    name: Lean kernel, Lean4Lean and Nanoda
+    name: Lean kernel, Lean4Lean, Nanoda, con-leche, con-ron and leanchecker-paranoid
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -57,7 +57,7 @@ jobs:
           lake exe cache get "${imports[@]}"
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
 
-      - name: Compile every proof, audit axioms and replay the proof terms
+      - name: Compile every proof, audit axioms and require all six checks
         run: python3 -B checks/verify_lean.py
 
       - name: Compare the fresh audit with the saved proof record
@@ -72,6 +72,8 @@ jobs:
           for field in ("package_revisions", "sha256", "audited_declarations", "declaration_modules", "axioms"):
               if fresh[field] != saved[field]:
                   raise SystemExit(f"Proof record mismatch in {field}")
+          if fresh["external_checkers"]["uncompressed_sha256"] != saved["external_checkers"]["uncompressed_sha256"]:
+              raise SystemExit("The proof export differs from the saved record")
           print("Dependency revisions, proof inputs, theorems and axioms match.")
           print("Proof export SHA-256:", fresh["external_checkers"]["uncompressed_sha256"])
 

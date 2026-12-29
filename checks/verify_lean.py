@@ -2,7 +2,7 @@
 
 Run python3 -B checks/verify_lean.py from the repository root. The optional
 MATHLIB_PACKAGES variable selects a directory of built Lake dependencies.
-The four checker/export binaries must be in the Lean toolchain bin or PATH.
+The six checkers and leanexport must be in the Lean toolchain bin or PATH.
 A successful run writes a fresh receipt under .lake/verification.
 """
 from __future__ import annotations
@@ -198,7 +198,8 @@ def toolchain(tmp):
     # leanchecker starts lean by name. Pin that subprocess to the same compiler.
     env["PATH"] = str(prefix / "bin") + os.pathsep + os.environ.get("PATH", os.defpath)
     tools = {}
-    for name in ("lean", "leanchecker", "leanexport", "lean4lean", "nanoda_bin"):
+    for name in ("lean", "leanchecker", "leanexport", "lean4lean", "nanoda_bin",
+                 "con-leche", "con-ron", "leanchecker-paranoid"):
         binary = prefix / "bin" / name
         if not binary.is_file():
             binary = Path(shutil.which(name) or "")
@@ -337,12 +338,28 @@ def external(tmp, env, tools, names):
         output = run([*prefix, tools["nanoda_bin"], config], tmp, env, stdin=stream)
     nanoda = re.search(r"(?m)^Checked (\d+) declarations with no errors\s*$", output)
     require(nanoda, f"Nanoda failed: {output[-2000:]}")
+    counts = {}
+    for name in ("con-leche", "con-ron"):
+        print(f"Checking the same export with {name} in verified mode", flush=True)
+        output = run([*prefix, tools[name], "--verified", "--jobs=2", proof.name], tmp, env)
+        accepted = re.search(rf"(?m)^{name}: accepted ([1-9]\d*) declarations \(--verified\)\s*$", output)
+        require(accepted, f"Missing verified acceptance from {name}: {output[-2000:]}")
+        counts[name] = int(accepted[1])
+        print(accepted[0].strip(), flush=True)
+    print("Replaying the same export with leanchecker-paranoid", flush=True)
+    output = run([*prefix, tools["leanchecker-paranoid"], "--from-export", proof.name], tmp, env)
+    require("Lean default kernel accepts the solution" in output.splitlines(),
+            f"Missing leanchecker-paranoid acceptance: {output[-2000:]}")
+    print("leanchecker-paranoid accepted the export", flush=True)
     require(sha(proof) == before, "Export changed while being checked")
     return dict(ran_live=True, seconds=round(time.monotonic() - start, 3),
                 leanchecker_fresh_exit=0, replay="PTarget --fresh", leanexport_exit=0,
                 export_metadata=meta, exported_endpoints=len(names), uncompressed_sha256=before,
                 lean4lean_exit=0, lean4lean_declarations=int(result[1]),
-                nanoda_exit=0, nanoda_declarations=int(nanoda[1]))
+                nanoda_exit=0, nanoda_declarations=int(nanoda[1]),
+                con_leche_exit=0, con_leche_declarations=counts["con-leche"],
+                con_ron_exit=0, con_ron_declarations=counts["con-ron"],
+                con_leche_mode="verified", con_ron_mode="verified", leanchecker_paranoid_exit=0)
 
 
 def main():
@@ -392,6 +409,8 @@ def main():
     print(f"Verified {len(names)} public theorems. Lean4Lean checked "
           f"{checked['lean4lean_declarations']} declarations and Nanoda checked "
           f"{checked['nanoda_declarations']}.", flush=True)
+    print("All six checks passed: Lean kernel, Lean4Lean, Nanoda, con-leche, con-ron, "
+          "leanchecker-paranoid.", flush=True)
 
 
 if __name__ == "__main__":
