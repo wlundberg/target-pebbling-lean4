@@ -16,3 +16,5 @@ jobs:
           persist-credentials: false
       - name: Check all tracked files and reconstruct the graphs
         run: python3 -B checks/check_release.py --check-tracked
+      - name: Check archive ordering and failure handling offline
+        run: python3 -B .github/scripts/test_archive_lean.py
