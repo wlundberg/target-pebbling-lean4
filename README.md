@@ -78,13 +78,26 @@ lake env lean Proofs/PTarget.lean
 
 The [full replay workflow](.github/workflows/lean.yml) runs on the first day of each month at 04:37 UTC and on branch pushes and pull requests that change the proofs, verification scripts, Lean toolchain, Lake configuration, saved Lean record or workflows. Documentation-only changes run just the quick checks.
 
-**All six checks must pass.** The workflow rebuilds all 50 proof modules and replays them in a fresh Lean kernel. It then exports the 266 public theorems and their dependencies once. Four external checkers and a hardened build of Lean check the same export. The workflow compares the export digest, dependency revisions, input hashes, theorem declarations and axioms with the [saved audit](verification/lean.json).
+**All nine proof checks must pass, and comparator must match both headline statements.** The original six checks are the fresh Lean kernel replay, Lean4Lean, Nanoda, con-leche, con-ron and leanchecker-paranoid. The workflow rebuilds all 50 modules and checks the 266 public theorems and their dependencies against the [saved audit](verification/lean.json). It compares the export digest, dependency revisions, input hashes, theorem inventory and axioms.
+
+On a native x86-64 Linux runner, the workflow builds the export again and requires the same SHA-256. It then runs three additional checkers and compares the two main statements.
+
+| Tool | What the workflow requires |
+| :--- | :--- |
+| [con-agua](https://github.com/leanprover/con-agua/tree/112d3ecc89f88bc586ffc09609fdf22b7566983b) | Accept the proof export and match the comparison statements using its own comparison mode. |
+| [Doppio](https://github.com/leanprover/doppio/tree/83734e6c1ea9fd9afcfa489e7d4fb64cebf7ac47) | Return verdict zero on the proof export. This experimental checker implements a variant of the con-leche approach. |
+| [soulgem](https://github.com/gonercat/soulgem/tree/aa76a851c3b12b4e6ff5a1d3d866914ebe295631) | Report acceptance with the correct byte and line counts and no `UNPROVED` entries. |
+| [Lean comparator](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/) | Match `GP.Game.example92` and `GP.Game.refutation` to the [separate specification](.github/lean/Challenge.lean.in) and require all nine checks together. |
+
+The specification imports only Mathlib. It states the 92-vertex example with the 2,159 and 2,160 bounds and the refutation of all four formulations. Its two proof placeholders define what comparator asks the solution to prove. They are isolated from the proofs in `Proofs/`. The comparison export appends required Lean declarations while preserving every original export byte. Several checkers share algorithms. Comparator checks the statements and is counted separately.
+
+The [native checks](.github/lean/verify.py) also require rejection of deliberately corrupted or incomplete test cases, including a version of the challenge that changes 2,159 to 2,158. The [source manifest](.github/lean/sources.json) pins the additional checker inputs by revision and SHA-256. The fresh audit records their results and digests under `additional_checks`.
 
 The [archive workflow](.github/workflows/archive.yml) records main-branch replays on the separate `verification-history` branch. Each completed attempt has a record in `runs/<run-id>-<attempt>.json`. Successful attempts include the fresh Lean audit. The file `status.json` tracks the latest run, including incomplete and failed attempts. The paper page cites the most recent successful verification, preserved in `last-success.json`.
 
 To start a replay manually, open [Actions → Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml), select **Run workflow**, choose the branch and confirm. This requires write access to the repository.
 
-To run the full audit locally, first build the Mathlib dependencies. The audit requires Python 3.10 or later and the following tools from Lean 4.36.0. The exporter prepares the input for five of the six checks.
+To run the original six checks locally, first build the Mathlib dependencies. Use the GitHub workflow above for the full native verification. The audit requires Python 3.10 or later and the following tools from Lean 4.36.0. The exporter prepares the input for five of the six checks.
 
 | Executable | Tested build | Purpose |
 | :--- | :--- | :--- |
@@ -102,7 +115,7 @@ The [Lean build configuration](https://github.com/leanprover/lean4/blob/v4.36.0/
 python3 -B checks/verify_lean.py
 ```
 
-The audit compiles the sources in a temporary directory, checks the theorem inventory and axiom dependencies, and runs all six checks. It writes a new record to `.lake/verification/lean.json` and preserves the [supplied record](verification/lean.json). To reuse an existing directory of built Lake packages, set `MATHLIB_PACKAGES` to its path.
+The local audit compiles the sources in a temporary directory, checks the theorem inventory and axiom dependencies, and runs all six checks. It writes a new record to `.lake/verification/lean.json` and preserves the [supplied record](verification/lean.json). To reuse an existing directory of built Lake packages, set `MATHLIB_PACKAGES` to its path.
 
 If Git or package metadata is unavailable, the audit warns and records `null` for each unconfirmed dependency revision. For packages it can check, the audit stops on a revision mismatch or a change to tracked Lean sources or build files.
 
@@ -111,6 +124,7 @@ The recorded proofs use only `propext`, `Classical.choice` and `Quot.sound`. Lea
 ## Layout
 
 ```text
+.github/lean/        Native checker pins, comparison statements and tests
 .github/workflows/   Quick checks, full Lean proof replay and documentation links
 Proofs/              Lean sources for the constructions and the general game
 checks/              Lean audit, Python verification scripts and Nanoda settings

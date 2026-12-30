@@ -1,0 +1,26 @@
+{
+  "checker.s": [
+    "1c395fc92e4d6dca77625cb2eb7e2da01408c22fca955bc697e295d4e3dc445b",
+    "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/checker.s"
+  ],
+  "doppio": [
+    "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+    "https://raw.githubusercontent.com/leanprover/doppio/83734e6c1ea9fd9afcfa489e7d4fb64cebf7ac47/checker/bin/doppio"
+  ],
+  "main.c": [
+    "3836692cd78d4ec2ada3bd6deb3151b2bf1aa21cf194ce0e0c9ebfc639d258b8",
+    "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/main.c"
+  ],
+  "pins.bin": [
+    "30708274aa32d3779d29dce07260b4dae9ad8452a69776f44debdc32c980c9b3",
+    "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/pins.bin"
+  ],
+  "reasons.h": [
+    "380724c9b847520f5224b10dfb4bbf36020399eeca85ba392b4fb495588beea9",
+    "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/reasons.h"
+  ],
+  "soulgem": [
+    "06a8bf635083f0f2a17e8d64314b5c5e6527717a42c762d9843560778297fa3e",
+    "https://raw.githubusercontent.com/gonercat/soulgem/aa76a851c3b12b4e6ff5a1d3d866914ebe295631/bin/soulgem"
+  ]
+}

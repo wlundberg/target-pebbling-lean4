@@ -1,0 +1,90 @@
+import Mathlib.Logic.Relation
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Order.Lattice.Nat
+
+/-!
+Comparison specification for the headline 92-vertex example and the four
+universal conjectures in Lundberg, Hexagon 2612.08613v2, §1 and §1.1.
+Only Mathlib is imported. The two holes are the requests to the comparator.
+No theorem proved by the proposed solution is assumed here.
+-/
+namespace GP.Game
+variable {α : Type}
+
+-- Finite vertex sets will carry a Fintype. Adjacency must also be loopless,
+-- symmetric, and connected, and the graph cannot be empty.
+def Valid (E : α → α → Prop) : Prop :=
+  Nonempty α ∧
+  (∀ a b, E a b → a ≠ b) ∧
+  (∀ a b, E a b → E b a) ∧
+  ∀ a b, Relation.ReflTransGen E a b
+
+abbrev Config (α : Type) := α → ℕ
+
+open scoped Classical in
+noncomputable def unitAt (v : α) : Config α :=
+  fun w => if w = v then 1 else 0
+
+noncomputable def pileAt (t : ℕ) (v : α) : Config α :=
+  fun w => t * unitAt v w
+
+-- Leave a common remainder, removing two from one endpoint and adding
+-- one to the other. The terminal board must cover every demand at once.
+def Move (E : α → α → Prop) (before after : Config α) : Prop :=
+  ∃ (fromV toV : α) (rest : Config α), E fromV toV ∧
+    before = rest + (unitAt fromV + unitAt fromV) ∧ after = rest + unitAt toV
+
+def Meets (E : α → α → Prop) (start demand : Config α) : Prop :=
+  ∃ finalBoard, Relation.ReflTransGen (Move E) start finalBoard ∧ demand ≤ finalBoard
+
+section Thresholds
+variable [Fintype α]
+
+def mass (board : Config α) : ℕ := ∑ v, board v
+
+noncomputable def price (E : α → α → Prop) (target : Config α) : ℕ :=
+  sInf {n : ℕ | ∀ board, mass board = n → Meets E board target}
+
+noncomputable def stacked (E : α → α → Prop) (t : ℕ) : ℕ :=
+  sSup (Set.range fun r => price E (pileAt t r))
+
+noncomputable def arbitrary (E : α → α → Prop) (t : ℕ) : ℕ :=
+  sSup {n : ℕ | ∃ target, mass target = t ∧ price E target = n}
+
+def support (target : Config α) : ℕ :=
+  (Finset.univ.filter fun v => 0 < target v).card
+
+def Equality (E : α → α → Prop) : Prop :=
+  ∀ t, 0 < t → arbitrary E t = stacked E t
+
+def Fixed (E : α → α → Prop) : Prop :=
+  ∀ target, 0 < mass target →
+    ∃ r, price E target ≤ price E (pileAt (mass target) r)
+
+def Weak (E : α → α → Prop) : Prop :=
+  ∀ target, 0 < mass target → price E target ≤ stacked E (mass target)
+
+def Strong (E : α → α → Prop) : Prop :=
+  ∀ target, 0 < mass target →
+    price E target + support target ≤ stacked E (mass target) + 1
+end Thresholds
+
+-- Two separate assertions about the same graph: every board of at least
+-- 2159 solves each prescribed stack, whereas one 2160-board fails a split.
+theorem example92 :
+    ∃ (V : Type) (fin : Fintype V) (E : V → V → Prop) (x y : V) (bad : Config V),
+      @Fintype.card V fin = 92 ∧ Valid E ∧ x ≠ y ∧
+      (∀ board : Config V, 2159 ≤ @mass V fin board → ∀ r, Meets E board (pileAt 2 r)) ∧
+      @mass V fin bad = 2160 ∧ ¬ Meets E bad (unitAt x + unitAt y) ∧
+      @stacked V fin E 2 ≤ 2159 ∧ 2161 ≤ @price V fin E (unitAt x + unitAt y) := by
+  sorry
+
+-- A conjunction of negated universal statements, one for each formulation.
+theorem refutation :
+    (¬ ∀ (V : Type) [Fintype V] (E : V → V → Prop), Valid E → Equality E) ∧
+    (¬ ∀ (V : Type) [Fintype V] (E : V → V → Prop), Valid E → Fixed E) ∧
+    (¬ ∀ (V : Type) [Fintype V] (E : V → V → Prop), Valid E → Weak E) ∧
+    (¬ ∀ (V : Type) [Fintype V] (E : V → V → Prop), Valid E → Strong E) := by
+  sorry
+end GP.Game
