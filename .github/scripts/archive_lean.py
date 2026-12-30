@@ -4,18 +4,22 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import zipfile
 
 REPO = "wlundberg/target-pebbling-lean4"
 BRANCH = "verification-history"
+# Exact workflow at 3ceb829, for delayed completions and reruns of the six-check version.
+SIX_CHECK_WORKFLOW_SHA256 = "68158286d337b7c6370858109ee85d44f7803e58f6913f9b214d57abab4a4f21"
 
 
 def outcome(event):
     run = event["workflow_run"]
     if (event["repository"]["full_name"] != REPO or run["head_repository"]["full_name"] != REPO
             or run["head_branch"] != "main" or run["path"] != ".github/workflows/lean.yml"
+            or not re.fullmatch(r"[0-9a-f]{40}", str(run.get("head_sha", "")))
             or run["event"] not in ("push", "workflow_dispatch", "schedule")
             or event["action"] not in ("in_progress", "completed")):
         raise ValueError("Not a trusted main replay")
@@ -25,6 +29,28 @@ def outcome(event):
             type(run[k]) is int and run[k] > 0 for k in ("id", "run_number", "run_attempt")):
         raise ValueError("Invalid run metadata")
     return result
+
+
+def validate_additional_checks(audit, run):
+    if "additional_checks" not in audit:
+        # Only the immutable workflow at the triggering commit can justify an older format.
+        path = f"repos/{REPO}/contents/.github/workflows/lean.yml?ref={run['head_sha']}"
+        workflow = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", path])
+        if hashlib.sha256(workflow).hexdigest() != SIX_CHECK_WORKFLOW_SHA256:
+            raise ValueError("Missing native proof checks")
+        return
+
+    checks = audit["additional_checks"]
+    zeros = ("comparator_exit", "con_agua_exit", "doppio_exit", "soulgem_exit", "soulgem_unproved")
+    digests = ("proof_sha256", "challenge_sha256", "expanded_sha256")
+    if (not isinstance(checks, dict) or checks.get("architecture") != "x86_64" or
+            checks.get("theorem_names") != ["GP.Game.example92", "GP.Game.refutation"] or
+            checks.get("negative_controls_passed") is not True or
+            any(type(checks.get(k)) is not int or checks[k] != 0 for k in zeros) or
+            any(not isinstance(checks.get(k), str) or not re.fullmatch("[0-9a-f]{64}", checks[k])
+                for k in digests) or
+            checks["proof_sha256"] != audit["external_checkers"].get("uncompressed_sha256")):
+        raise ValueError("Invalid native proof checks")
 
 
 def download_audit(run):
@@ -52,6 +78,7 @@ def download_audit(run):
             checks.get("con_leche_mode") != "verified" or checks.get("con_ron_mode") != "verified" or
             any(type(checks.get(k)) is not int or checks[k] != 0 for k in exits)):
         raise ValueError("Missing successful proof checks")
+    validate_additional_checks(audit, run)
     return audit
 
 

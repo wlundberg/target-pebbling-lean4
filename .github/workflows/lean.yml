@@ -9,6 +9,7 @@ on:
     paths: &lean-inputs
       - 'Proofs/**'
       - 'checks/**'
+      - '.github/lean/**'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lakefile.lean'
@@ -23,7 +24,7 @@ permissions:
 
 jobs:
   replay:
-    name: Lean kernel, Lean4Lean, Nanoda, con-leche, con-ron and leanchecker-paranoid
+    name: Nine Lean proof checks and comparator
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -34,17 +35,8 @@ jobs:
       - name: Verify the checkout and saved proof record
         run: python3 -B checks/check_release.py --check-tracked
 
-      - name: Install the pinned Lean toolchain and independent checkers
-        shell: bash
-        run: |
-          version=4.36.0
-          test "$(cat lean-toolchain)" = "leanprover/lean4:v$version"
-          cd "$RUNNER_TEMP"
-          archive="lean-$version-linux.tar.zst"
-          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/$archive"
-          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $archive" | sha256sum --check
-          tar --zstd -xf "$archive"
-          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Lean 4.36.0, con-agua, Doppio and soulgem on native x86-64
+        run: bash .github/lean/install.sh
 
       - name: Fetch the pinned dependencies and cache the imported Mathlib modules
         shell: bash
@@ -52,12 +44,12 @@ jobs:
           MATHLIB_NO_CACHE_ON_UPDATE: '1'
         run: |
           lean --version
-          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Proofs/*.lean checks/*.lean | sort -u)
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Proofs/*.lean checks/*.lean .github/lean/Challenge.lean.in | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
 
-      - name: Compile every proof, audit axioms and require all six checks
+      - name: Compile every proof, audit axioms and require the original six checks
         run: python3 -B checks/verify_lean.py
 
       - name: Compare the fresh audit with the saved proof record
@@ -76,6 +68,16 @@ jobs:
               raise SystemExit("The proof export differs from the saved record")
           print("Dependency revisions, proof inputs, theorems and axioms match.")
           print("Proof export SHA-256:", fresh["external_checkers"]["uncompressed_sha256"])
+
+      - name: Reproduce the export and prepare the isolated statement comparisons
+        run: python3 -I -B -u .github/lean/rebuild.py
+
+      - name: Require con-agua, Doppio, soulgem, rejection tests and all nine checks with comparator
+        shell: bash
+        run: |
+          python3 -I -B -u .github/lean/verify.py
+          git diff --exit-code
+          sha256sum --check --quiet SHA256SUMS
 
       - name: Save the fresh audit for the archive job
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
