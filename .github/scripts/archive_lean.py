@@ -1,4 +1,5 @@
-"""Publish replay data on a separate, fast-forward-only branch."""
+"""Archive replay data and refresh the README from successful main replays."""
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -86,6 +87,116 @@ def order(run):
     return run["run_number"], run["run_attempt"], run["status"] == "completed"
 
 
+CHECKERS = {
+    "Lean kernel": "leanchecker_fresh_exit",
+    "Lean4Lean": "lean4lean_exit",
+    "Nanoda": "nanoda_exit",
+    "con-leche": "con_leche_exit",
+    "con-ron": "con_ron_exit",
+    "leanchecker-paranoid": "leanchecker_paranoid_exit",
+    "con-agua": "con_agua_exit",
+    "Doppio": "doppio_exit",
+    "soulgem": "soulgem_exit",
+}
+START = "<!-- replay:start -->"
+END = "<!-- replay:end -->"
+
+
+def encoded(data):
+    return json.dumps(data, indent=2, sort_keys=True) + "\n"
+
+
+def result_lines(receipt):
+    # Derive anchors from exactly the bytes saved in runs/, including any changes in length.
+    keys = {*CHECKERS.values(), "comparator_exit", "soulgem_unproved", "negative_controls_passed"}
+    checks = {}
+    for number, line in enumerate(encoded(receipt).splitlines(), start=1):
+        field = re.fullmatch(r'      "(\w+)": (.+?),?', line)
+        if field and field[1] in keys:
+            name, value = field.groups()
+            expected = "true" if name == "negative_controls_passed" else "0"
+            if name in checks or value != expected:
+                raise ValueError(f"Ambiguous or unsuccessful result for {name}")
+            checks[name] = {"line": number, "value": json.loads(value)}
+    if checks.keys() != keys:
+        raise ValueError("Incomplete proof results")
+    return checks
+
+
+def render_readme(text, run, revision):
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError("Expected one generated verification section")
+    before, rest = text.split(START)
+    block, after = rest.split(END)
+    base = f"https://github.com/{REPO}"
+    number, attempt, sha = run["run_number"], run["run_attempt"], run["head_sha"]
+    record = f"{base}/blob/{revision}/runs/{run['id']}-{attempt}.json"
+    log = f"{base}/actions/runs/{run['id']}/attempts/{attempt}"
+    verified = datetime.fromisoformat(run["verified_at_utc"].replace("Z", "+00:00"))
+    day = verified.astimezone(timezone.utc).strftime("%d %B %Y").lstrip("0")
+
+    def link(label, key):
+        return f"[{label}]({record}#L{run['checks'][key]['line']})"
+
+    # Preserve the authored tool links and descriptions. Fail closed if a row changes identity.
+    rows = [line for line in block.splitlines() if re.match(r"^\| \d+ \|", line)]
+    if len(rows) != len(CHECKERS):
+        raise ValueError("Expected nine checker rows")
+    rendered = [
+        f"**All nine checks passed** on {day} in [run #{number}]({log}), attempt {attempt}, "
+        f"for [commit `{sha[:7]}`]({base}/commit/{sha}). [Full verification record]({record})",
+        "",
+        f"| # | Checker | Role in verification | Run #{number} |",
+        "| ---: | :--- | :--- | :--- |",
+    ]
+    for index, (name, key) in enumerate(CHECKERS.items(), start=1):
+        row = rows[index - 1]
+        if not row.startswith(f"| {index} | [{name}](") or row.count("|") != 5:
+            raise ValueError(f"Unexpected checker row {index}")
+        rendered.append(row.rsplit("|", 2)[0] + "| " + link("Passed", key) + " |")
+    rendered.extend(["", "Lean comparator " + link("matched both statements", "comparator_exit")
+                     + " and the " + link("rejection tests passed", "negative_controls_passed") + "."])
+    return before + START + "\n\n" + "\n".join(rendered) + "\n\n" + END + after
+
+
+def commit(git, message):
+    git("-c", "user.name=github-actions[bot]", "-c",
+        "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-qm", message)
+
+
+def update_readme(root, git, run, revision):
+    git("fetch", "--quiet", "--depth=1", "origin", "refs/heads/main")
+    git("checkout", "-q", "--detach", "FETCH_HEAD")
+    # Fetch main first so a racing publisher cannot overwrite a newer verified result.
+    git("fetch", "--quiet", "--depth=1", "origin", f"refs/heads/{BRANCH}")
+    if json.loads(git("show", "FETCH_HEAD:last-success.json")) != run:
+        return
+    readme = root / "README.md"
+    manifest = root / "SHA256SUMS"
+    if readme.is_symlink() or manifest.is_symlink():
+        raise ValueError("Expected regular release files")
+    old = readme.read_bytes()
+    text = old.decode("utf-8")
+    # Reuse the original immutable permalink on duplicate deliveries, even after a later failure.
+    existing = re.search(r"/blob/([0-9a-f]{40})/runs/" + str(run["id"]) + "-"
+                         + str(run["run_attempt"]) + r"\.json\)", text)
+    if existing:
+        revision = existing[1]
+    new = render_readme(text, run, revision).encode("utf-8")
+    if new == old:
+        return
+    hashes = manifest.read_text(encoding="utf-8")
+    old_line = hashlib.sha256(old).hexdigest() + "  README.md\n"
+    if hashes.splitlines(keepends=True).count(old_line) != 1:
+        raise ValueError("README checksum mismatch")
+    readme.write_bytes(new)
+    manifest.write_text(hashes.replace(old_line, hashlib.sha256(new).hexdigest() + "  README.md\n"),
+                        encoding="utf-8")
+    git("add", "--", "README.md", "SHA256SUMS")
+    commit(git, f"Update verification results for run #{run['run_number']} attempt {run['run_attempt']}")
+    git("push", "origin", "HEAD:refs/heads/main")
+
+
 def publish(remote, run, audit):
     # A slow finish or a re-run of an older commit must never replace a newer outcome.
     # Retry a concurrent push against the new tip without ever force-pushing.
@@ -104,30 +215,38 @@ def publish(remote, run, audit):
                 git("checkout", "-q", "--detach", "FETCH_HEAD")
 
             def save(path, data):
-                path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                path.write_text(encoded(data), encoding="utf-8")
                 git("add", "--", path.relative_to(root))
 
             status = root / "status.json"
             if not status.exists() or order(run) > order(json.loads(status.read_text())):
                 save(status, run)
-            # Keep the last verified revision available even after a later attempt or log expiry.
-            if run["status"] == "completed" and run["conclusion"] == "success" and audit:
-                verified = root / "last-success.json"
-                if not verified.exists() or order(run) > order(json.loads(verified.read_text())):
-                    save(verified, run)
+            # Save each attempt once. Only a successful full audit can refresh both tables.
+            current = None
             if run["status"] == "completed":
                 records = root / "runs"
                 records.mkdir(exist_ok=True)
                 path = records / f"{run['id']}-{run['run_attempt']}.json"
                 if not path.exists():
                     save(path, {"run": run, "audit": audit})
-            if not git("diff", "--cached", "--name-only"):
-                return
-            message = f"Lean replay #{run['run_number']} attempt {run['run_attempt']} ({run['conclusion'] or run['status']})"
-            git("-c", "user.name=github-actions[bot]", "-c",
-                "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-qm", message)
+                if run["conclusion"] == "success" and audit:
+                    verified = root / "last-success.json"
+                    previous = json.loads(verified.read_text()) if verified.exists() else None
+                    if not previous or order(run) > order(previous):
+                        current = dict(run)
+                        if "additional_checks" in audit:
+                            current["checks"] = result_lines(json.loads(path.read_text()))
+                        save(verified, current)
+                    elif order(run) == order(previous) and run["id"] == previous["id"]:
+                        # Recover if the archive push succeeded but the main push failed.
+                        current = previous
             try:
-                git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
+                if git("diff", "--cached", "--name-only"):
+                    commit(git, f"Lean replay #{run['run_number']} attempt {run['run_attempt']} "
+                           f"({run['conclusion'] or run['status']})")
+                    git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
+                if current and "checks" in current:
+                    update_readme(root, git, current, git("rev-parse", "HEAD").decode().strip())
                 return
             except subprocess.CalledProcessError:
                 if attempt == 2:

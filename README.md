@@ -48,29 +48,35 @@ In the nine-source family, the lower limit of the ratio of the split and stacked
 
 ### Independent Proof Replay
 
-A full verification requires **nine proof checks** and a separate [comparison of two theorem statements](#statement-verification) with Lean comparator.
+The first of **nine proof checks** replays the proofs in a fresh Lean kernel. The other eight check the same export of 266 public theorems and their dependencies. Several checkers share algorithms. A separate [statement comparison](#statement-verification) checks that the two main theorems say what the specification requires.
 
-The first check replays the compiled proofs in a fresh Lean kernel. The other eight check the same export of 266 public theorems and their dependencies. Several checkers share algorithms.
+Select a checker for its implementation or **Passed** for its recorded exit code. A zero means success.
 
-All nine checks passed on 30 December 2026 in [run #14](https://github.com/wlundberg/target-pebbling-lean4/actions/runs/52646488420) for [commit `6c27105`](https://github.com/wlundberg/target-pebbling-lean4/commit/6c271051f92fc2c0b21118b6942d5f9431e20062). Select a checker to see its implementation or **Passed** to see its result in the [public verification record](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json). An exit code of `0` means success.
+<!-- replay:start -->
+
+**All nine checks passed** on 30 December 2026 in [run #14](https://github.com/wlundberg/target-pebbling-lean4/actions/runs/52646488420/attempts/1), attempt 1, for [commit `6c27105`](https://github.com/wlundberg/target-pebbling-lean4/commit/6c271051f92fc2c0b21118b6942d5f9431e20062). [Full verification record](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json)
 
 | # | Checker | Role in verification | Run #14 |
 | ---: | :--- | :--- | :--- |
 | 1 | [Lean kernel](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) | `leanchecker --fresh` replays `PTarget` with Lean 4.36.0. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1926) |
-| 2 | [Lean4Lean](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f) | `lean4lean` checks the exported proof terms using the `lean4-bundle-4.35` build. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1924-L1925) |
-| 3 | [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) | `nanoda_bin` 0.4.17 checks the export under [Nanoda’s axiom policy](checks/nanoda.json). | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1929-L1930) |
-| 4 | [con-leche](https://github.com/leanprover/con-leche/tree/b46cb0e6138d975e657857526839a3c7d8a1df20) | A kernel written in Lean checks the export in verified mode. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1904-L1906) |
-| 5 | [con-ron](https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82) | The Rust port of con-leche checks the export in verified mode. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1907-L1909) |
+| 2 | [Lean4Lean](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f) | `lean4lean` checks the exported proof terms using the `lean4-bundle-4.35` build. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1925) |
+| 3 | [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) | `nanoda_bin` 0.4.17 checks the export under [Nanoda’s axiom policy](checks/nanoda.json). | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1930) |
+| 4 | [con-leche](https://github.com/leanprover/con-leche/tree/b46cb0e6138d975e657857526839a3c7d8a1df20) | A kernel written in Lean checks the export in verified mode. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1905) |
+| 5 | [con-ron](https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82) | The Rust port of con-leche checks the export in verified mode. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1908) |
 | 6 | [leanchecker-paranoid](https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt#L1043-L1151) | A hardened build of the Lean 4.36.0 kernel replays the export. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L1927) |
 | 7 | [con-agua](https://github.com/leanprover/con-agua/tree/112d3ecc89f88bc586ffc09609fdf22b7566983b) | Checks the export and compares both theorem statements using its own comparison mode. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L8) |
 | 8 | [Doppio](https://github.com/leanprover/doppio/tree/83734e6c1ea9fd9afcfa489e7d4fb64cebf7ac47) | Checks the export with an experimental variant of con-leche. A verdict of zero indicates acceptance. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L9) |
-| 9 | [soulgem](https://github.com/gonercat/soulgem/tree/aa76a851c3b12b4e6ff5a1d3d866914ebe295631) | Must accept the export with matching input byte and output line counts and no `UNPROVED` entries. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L14-L15) |
+| 9 | [soulgem](https://github.com/gonercat/soulgem/tree/aa76a851c3b12b4e6ff5a1d3d866914ebe295631) | Must accept the export with matching input byte and output line counts and no `UNPROVED` entries. | [Passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L14) |
+
+Lean comparator [matched both statements](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L7) and the [rejection tests passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L11).
+
+<!-- replay:end -->
 
 The recorded proofs use only `propext`, `Classical.choice` and `Quot.sound`. Lean4Lean and Nanoda count declarations differently but check the same export.
 
 ### Statement Verification
 
-[Lean comparator](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/) matches two theorems against a [separate specification](.github/lean/Challenge.lean.in) that imports only Mathlib. In run #14, [both statements matched](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L7) and the [rejection tests passed](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json#L11).
+[Lean comparator](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/) matches two theorems against a [separate specification](.github/lean/Challenge.lean.in) that imports only Mathlib.
 
 - [`GP.Game.example92`](Proofs/PTarget.lean#L34) gives the 92-vertex example with the 2,159-pebble delivery bound and the 2,160-pebble obstruction.
 - [`GP.Game.refutation`](Proofs/PTarget.lean#L56) refutes all four formulations of the conjecture.
@@ -81,15 +87,13 @@ The [verification script](.github/lean/verify.py) also tests that corrupted or i
 
 ### Automated Verification
 
-**Earlier records.** The [v1.0.0 proof guide](docs/guide-to-the-lean-proofs.pdf) describes the original three checks. The [saved macOS audit](verification/lean.json) covers checks 1–6. The [full Linux record for run #14](https://github.com/wlundberg/target-pebbling-lean4/blob/37ee7a7cebb51699bf987f7b8977d78ecc8f1bf2/runs/52646488420-1.json) includes all nine checks and the separate statement comparison. All three cover the same Lean proofs.
-
-The [full replay workflow](.github/workflows/lean.yml) runs on the first day of each month at 04:37 UTC and on branch pushes and pull requests that change files in `Proofs/`, `checks/`, `.github/lean/` or `.github/workflows/`, or change the Lean toolchain, Lake configuration or saved Lean record. With write access, you can also open [Actions → Full Lean proof replay](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml), select **Run workflow** and choose a branch.
+The [full replay](.github/workflows/lean.yml) is scheduled for 04:37 UTC on the first of each month. It also runs on pushes and pull requests that change the proofs, verification inputs or workflows. Maintainers can start a run from [GitHub Actions](https://github.com/wlundberg/target-pebbling-lean4/actions/workflows/lean.yml).
 
 On native x86-64 Linux, the workflow rebuilds all 50 modules. It compares dependency revisions, input hashes, the theorem inventory, axioms and the proof export’s SHA-256 with the [saved audit](verification/lean.json). It then reproduces the export and requires the same digest before completing the checks and statement comparison.
 
-The [archive workflow](.github/workflows/archive.yml) has saved completed attempts on `main` since 29 December 2026. [Browse the records](https://github.com/wlundberg/target-pebbling-lean4/tree/verification-history/runs) by run ID and attempt. Successful records include the full audit for that run. [Current status](https://github.com/wlundberg/target-pebbling-lean4/blob/verification-history/status.json) tracks the latest attempt from the start of execution, including failures. [Last success](https://github.com/wlundberg/target-pebbling-lean4/blob/verification-history/last-success.json) identifies the latest archived pass. The [paper page](https://wlundberg.github.io/target-pebbling-conjecture/#verification) links to the saved record and the run log. GitHub requires sign-in to view detailed logs.
+After each successful full replay on `main`, the [archive workflow](.github/workflows/archive.yml) updates this table and the [paper page](https://wlundberg.github.io/target-pebbling-conjecture/#verification) from the same [verified results](https://github.com/wlundberg/target-pebbling-lean4/blob/verification-history/last-success.json). A pending or failed attempt leaves the last successful results in place. See the [latest status](https://github.com/wlundberg/target-pebbling-lean4/blob/verification-history/status.json) or [browse completed attempts](https://github.com/wlundberg/target-pebbling-lean4/tree/verification-history/runs). GitHub requires sign-in for detailed logs.
 
-Two shorter workflows run on every push and pull request. Documentation-only changes trigger just these two.
+Documentation updates from contributors trigger two shorter workflows.
 
 - [Verify files and finite examples](.github/workflows/verify.yml) checks the manifest, saved proof record, four finite examples and archive handling.
 - [Check documentation links](.github/workflows/links.yml) validates file links, headings and theorem references. It also checks external URLs every Monday and on manual runs.
