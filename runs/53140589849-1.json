@@ -1,0 +1,2305 @@
+{
+  "audit": {
+    "additional_checks": {
+      "adapter_sha256": "6c6aede876f4ba52ad08a0f817836458ba6411cd85ca67f243b41dd1bab7c2f6",
+      "architecture": "x86_64",
+      "challenge_sha256": "2a026f863f9c5194ea3aae0585a0bed1c83b131a1c29461e91992f6ea67ca3f1",
+      "comparator_exit": 0,
+      "con_agua_exit": 0,
+      "doppio_exit": 0,
+      "expanded_sha256": "ad971dd50bf6781edd5cd069a734bacc963c22ae588bf45111d5d90049f85214",
+      "negative_controls_passed": true,
+      "proof_sha256": "6c6b1a87ac119d64c9e42c1be8dd63dd95b42693a7572de3d892d1c157ebc299",
+      "seconds": 159.578,
+      "soulgem_exit": 0,
+      "soulgem_unproved": 0,
+      "sources": {
+        "checker.s": [
+          "1c395fc92e4d6dca77625cb2eb7e2da01408c22fca955bc697e295d4e3dc445b",
+          "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/checker.s"
+        ],
+        "doppio": [
+          "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+          "https://raw.githubusercontent.com/leanprover/doppio/83734e6c1ea9fd9afcfa489e7d4fb64cebf7ac47/checker/bin/doppio"
+        ],
+        "main.c": [
+          "3836692cd78d4ec2ada3bd6deb3151b2bf1aa21cf194ce0e0c9ebfc639d258b8",
+          "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/main.c"
+        ],
+        "pins.bin": [
+          "30708274aa32d3779d29dce07260b4dae9ad8452a69776f44debdc32c980c9b3",
+          "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/pins.bin"
+        ],
+        "reasons.h": [
+          "380724c9b847520f5224b10dfb4bbf36020399eeca85ba392b4fb495588beea9",
+          "https://raw.githubusercontent.com/leanprover/con-agua/112d3ecc89f88bc586ffc09609fdf22b7566983b/reasons.h"
+        ],
+        "soulgem": [
+          "06a8bf635083f0f2a17e8d64314b5c5e6527717a42c762d9843560778297fa3e",
+          "https://raw.githubusercontent.com/gonercat/soulgem/aa76a851c3b12b4e6ff5a1d3d866914ebe295631/bin/soulgem"
+        ]
+      },
+      "theorem_names": [
+        "GP.Game.example92",
+        "GP.Game.refutation"
+      ],
+      "tool_sha256": {
+        "con-agua": "2a81f8e4b5e365592d6690863b57ae4d322752ed70f240e8af7286b7fbef4052",
+        "doppio": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+        "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+        "soulgem": "06a8bf635083f0f2a17e8d64314b5c5e6527717a42c762d9843560778297fa3e"
+      }
+    },
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audited_declarations": [
+      "TP.Adj.ne",
+      "TP.Adj.symm",
+      "TP.Can.mono",
+      "TP.Can.steps",
+      "TP.Hop.four",
+      "TP.Hop.move",
+      "TP.Hop.pair",
+      "TP.Hop.refl",
+      "TP.Solves.more",
+      "TP.Steps.frame",
+      "TP.Steps.trans",
+      "TP.arbitrary_min",
+      "TP.arbitrary_spec",
+      "TP.bad_fails",
+      "TP.balance",
+      "TP.bottom_one",
+      "TP.bottom_two",
+      "TP.budget",
+      "TP.connected",
+      "TP.counterexample",
+      "TP.finite_threshold",
+      "TP.four_packets",
+      "TP.graph_order",
+      "TP.hurlbert_seddiq_counterexample",
+      "TP.lower",
+      "TP.miss",
+      "TP.original_gap",
+      "TP.packet_split",
+      "TP.packets_add",
+      "TP.packets_le",
+      "TP.pebbling_min",
+      "TP.pebbling_spec",
+      "TP.road",
+      "TP.site_one",
+      "TP.size_add",
+      "TP.size_bad",
+      "TP.size_demand",
+      "TP.size_stack",
+      "TP.size_token",
+      "TP.solves_pair",
+      "TP.splitBoard",
+      "TP.split_lower",
+      "TP.split_target",
+      "TP.stack_maximum",
+      "TP.stack_two",
+      "TP.strong_target_false",
+      "TP.support_demand",
+      "TP.taking",
+      "TP.target_gap",
+      "TP.target_min",
+      "TP.target_spec",
+      "TP.threshold_exact",
+      "TP.token_self",
+      "TP.top_one",
+      "TP.top_two",
+      "TP.two_packets",
+      "TP.two_upper",
+      "TP.upper",
+      "TP.vertex_count",
+      "TP.weak_target_false",
+      "FP.Adj.ne",
+      "FP.Adj.symm",
+      "FP.Can.mono",
+      "FP.Can.steps",
+      "FP.Hop.four",
+      "FP.Hop.move",
+      "FP.Hop.pair",
+      "FP.Hop.refl",
+      "FP.Solves.more",
+      "FP.Steps.frame",
+      "FP.Steps.trans",
+      "FP.arbitrary_maximum",
+      "FP.arbitrary_min",
+      "FP.arbitrary_spec",
+      "FP.bottom_one",
+      "FP.bottom_two",
+      "FP.budget",
+      "FP.diameter",
+      "FP.eventual",
+      "FP.exponential",
+      "FP.family",
+      "FP.finite_threshold",
+      "FP.four",
+      "FP.four_packets",
+      "FP.full14",
+      "FP.gap",
+      "FP.gap_at",
+      "FP.goal_eccentricity",
+      "FP.graph_order",
+      "FP.label_covers",
+      "FP.label_ends",
+      "FP.limit_ratio",
+      "FP.lower",
+      "FP.miss",
+      "FP.obstruction",
+      "FP.original_bounds",
+      "FP.packet_split",
+      "FP.packets_add",
+      "FP.packets_le",
+      "FP.paths",
+      "FP.pebbling_min",
+      "FP.pebbling_spec",
+      "FP.positive",
+      "FP.radius",
+      "FP.ratio",
+      "FP.real_liminf",
+      "FP.road",
+      "FP.same_arbitrary",
+      "FP.same_demand",
+      "FP.same_edges",
+      "FP.same_stack",
+      "FP.same_steps",
+      "FP.same_target",
+      "FP.same_threshold",
+      "FP.same_token",
+      "FP.separation",
+      "FP.sharpened",
+      "FP.sharper",
+      "FP.site_eccentricity",
+      "FP.site_one",
+      "FP.size_add",
+      "FP.size_demand",
+      "FP.size_stack",
+      "FP.size_token",
+      "FP.small",
+      "FP.smaller",
+      "FP.solves_pair",
+      "FP.source_eccentricity",
+      "FP.source_goal_distance",
+      "FP.source_obstruction",
+      "FP.splitBoard",
+      "FP.split_target",
+      "FP.stack_maximum",
+      "FP.stack_two",
+      "FP.support_demand",
+      "FP.taking",
+      "FP.target_min",
+      "FP.target_spec",
+      "FP.threshold_exact",
+      "FP.token_self",
+      "FP.top_one",
+      "FP.top_two",
+      "FP.twice",
+      "FP.two_packets",
+      "FP.two_upper",
+      "FP.upper",
+      "FP.verified",
+      "GP.Adj.ne",
+      "GP.Adj.symm",
+      "GP.Can.mono",
+      "GP.Can.steps",
+      "GP.Game.Meets.more",
+      "GP.Game.Meets.together",
+      "GP.Game.Twelve.agrees",
+      "GP.Game.Twelve.demands",
+      "GP.Game.Twelve.original_maximum",
+      "GP.Game.Twelve.packet_counts",
+      "GP.Game.Twelve.prices",
+      "GP.Game.Twelve.stack_prices",
+      "GP.Game.Twelve.valid",
+      "GP.Game.agrees",
+      "GP.Game.any_max",
+      "GP.Game.bounded_ratios",
+      "GP.Game.demands",
+      "GP.Game.equivalent",
+      "GP.Game.exact_size",
+      "GP.Game.example92",
+      "GP.Game.extremal_lower",
+      "GP.Game.finite_supply",
+      "GP.Game.from_one",
+      "GP.Game.grid_failure",
+      "GP.Game.mass_add",
+      "GP.Game.mass_bound",
+      "GP.Game.mass_pile",
+      "GP.Game.mass_unit",
+      "GP.Game.price_spec",
+      "GP.Game.prices",
+      "GP.Game.ratio_bound",
+      "GP.Game.refutation",
+      "GP.Game.stack_le",
+      "GP.Game.stack_max",
+      "GP.Game.stack_positive",
+      "GP.Game.stack_prices",
+      "GP.Game.twelve_failure",
+      "GP.Game.unitAt_self",
+      "GP.Game.valid",
+      "GP.Hop.four",
+      "GP.Hop.move",
+      "GP.Hop.pair",
+      "GP.Hop.refl",
+      "GP.Solves.more",
+      "GP.Steps.frame",
+      "GP.Steps.trans",
+      "GP.arbitrary_maximum",
+      "GP.arbitrary_min",
+      "GP.arbitrary_ratio",
+      "GP.arbitrary_spec",
+      "GP.bottom_one",
+      "GP.bottom_two",
+      "GP.bound_limit",
+      "GP.diameter",
+      "GP.edge_count",
+      "GP.edge_count_8",
+      "GP.eventual",
+      "GP.exponential",
+      "GP.family",
+      "GP.finite_threshold",
+      "GP.floor_bound",
+      "GP.four",
+      "GP.graph_order",
+      "GP.grid_bounds",
+      "GP.improvement",
+      "GP.label_covers",
+      "GP.label_ends",
+      "GP.lane_packets",
+      "GP.limit_ratio",
+      "GP.losing_board",
+      "GP.lower",
+      "GP.miss",
+      "GP.obstruction",
+      "GP.packet_split",
+      "GP.packets_add",
+      "GP.packets_le",
+      "GP.packets_token",
+      "GP.paths",
+      "GP.pebbling_min",
+      "GP.pebbling_spec",
+      "GP.positive",
+      "GP.priv_covers",
+      "GP.priv_ends",
+      "GP.ratio",
+      "GP.real_liminf",
+      "GP.road",
+      "GP.separation",
+      "GP.site_one",
+      "GP.size_add",
+      "GP.size_demand",
+      "GP.size_stack",
+      "GP.size_token",
+      "GP.small",
+      "GP.solves_pair",
+      "GP.source_goal_distance",
+      "GP.source_obstruction",
+      "GP.splitBoard",
+      "GP.split_le",
+      "GP.split_target",
+      "GP.stack_maximum",
+      "GP.stack_two",
+      "GP.support_demand",
+      "GP.taking",
+      "GP.target_min",
+      "GP.target_spec",
+      "GP.threshold_exact",
+      "GP.token_self",
+      "GP.top_one",
+      "GP.top_two",
+      "GP.twice",
+      "GP.two_packets",
+      "GP.two_upper",
+      "GP.upper",
+      "GP.verified",
+      "GP.witness",
+      "TP.degree_goal",
+      "TP.degree_site",
+      "TP.degree_src",
+      "TP.edge_count"
+    ],
+    "audited_endpoints": 266,
+    "axioms": {
+      "FP.Adj.ne": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Adj.symm": [
+        "propext"
+      ],
+      "FP.Can.mono": [
+        "propext"
+      ],
+      "FP.Can.steps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Hop.four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Hop.move": [
+        "propext"
+      ],
+      "FP.Hop.pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Hop.refl": [
+        "propext"
+      ],
+      "FP.Solves.more": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Steps.frame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.Steps.trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.arbitrary_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.arbitrary_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.arbitrary_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.bottom_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.bottom_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.eventual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.exponential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.finite_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.four_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.full14": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.gap": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.gap_at": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.goal_eccentricity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.graph_order": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.label_covers": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.label_ends": [
+        "propext"
+      ],
+      "FP.limit_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.miss": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.original_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.packet_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.packets_add": [
+        "Quot.sound"
+      ],
+      "FP.packets_le": [],
+      "FP.paths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.pebbling_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.pebbling_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.radius": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.real_liminf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.road": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_arbitrary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_edges": [
+        "propext"
+      ],
+      "FP.same_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_steps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.same_token": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.separation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.sharpened": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.sharper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.site_eccentricity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.site_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.size_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.size_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.size_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.size_token": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.smaller": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.solves_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.source_eccentricity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.source_goal_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.source_obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.splitBoard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.split_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.stack_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.stack_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.support_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.taking": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.target_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.target_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.threshold_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.token_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.top_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.top_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.twice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.two_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.two_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FP.verified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Adj.ne": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Adj.symm": [
+        "propext"
+      ],
+      "GP.Can.mono": [
+        "propext"
+      ],
+      "GP.Can.steps": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Meets.more": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Meets.together": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.demands": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.original_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.packet_counts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.prices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.stack_prices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.Twelve.valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.any_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.bounded_ratios": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.demands": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.exact_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.example92": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.extremal_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.finite_supply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.from_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.grid_failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.mass_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.mass_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.mass_pile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.mass_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.price_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.prices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.ratio_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.refutation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.stack_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.stack_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.stack_positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.stack_prices": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.twelve_failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.unitAt_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Game.valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Hop.four": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Hop.move": [
+        "propext"
+      ],
+      "GP.Hop.pair": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Hop.refl": [
+        "propext"
+      ],
+      "GP.Solves.more": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Steps.frame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.Steps.trans": [
+        "propext"
+      ],
+      "GP.arbitrary_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.arbitrary_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.arbitrary_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.arbitrary_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.bottom_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.bottom_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.bound_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.edge_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.edge_count_8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.eventual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.exponential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.finite_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.floor_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.graph_order": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.grid_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.improvement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.label_covers": [],
+      "GP.label_ends": [],
+      "GP.lane_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.limit_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.losing_board": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.miss": [
+        "propext"
+      ],
+      "GP.obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.packet_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.packets_add": [
+        "Quot.sound"
+      ],
+      "GP.packets_le": [],
+      "GP.packets_token": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.paths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.pebbling_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.pebbling_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.priv_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.priv_ends": [
+        "propext"
+      ],
+      "GP.ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.real_liminf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.road": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.separation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.site_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.size_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.size_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.size_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.size_token": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.solves_pair": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.source_goal_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.source_obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.splitBoard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.split_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.split_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.stack_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.stack_two": [
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.support_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.taking": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.target_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.target_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.threshold_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.token_self": [
+        "propext"
+      ],
+      "GP.top_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.top_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.twice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.two_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.two_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.verified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "GP.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Adj.ne": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Adj.symm": [
+        "propext"
+      ],
+      "TP.Can.mono": [
+        "propext"
+      ],
+      "TP.Can.steps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Hop.four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Hop.move": [
+        "propext"
+      ],
+      "TP.Hop.pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Hop.refl": [
+        "propext"
+      ],
+      "TP.Solves.more": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Steps.frame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.Steps.trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.arbitrary_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.arbitrary_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.bad_fails": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.bottom_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.bottom_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.connected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.degree_goal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.degree_site": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.degree_src": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.edge_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.finite_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.four_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.graph_order": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.hurlbert_seddiq_counterexample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.miss": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.original_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.packet_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.packets_add": [
+        "Quot.sound"
+      ],
+      "TP.packets_le": [],
+      "TP.pebbling_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.pebbling_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.road": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.site_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.size_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.size_bad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.size_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.size_stack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.size_token": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.solves_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.splitBoard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.split_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.split_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.stack_maximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.stack_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.strong_target_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.support_demand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.taking": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.target_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.target_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.target_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.threshold_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.token_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.top_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.top_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.two_packets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.two_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.vertex_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TP.weak_target_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "axioms_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compile_order": [
+      "CoreGraph",
+      "FReal",
+      "GReal",
+      "Balance",
+      "FDegree",
+      "Legal",
+      "Miss",
+      "Split",
+      "FCore",
+      "Lower",
+      "Road",
+      "SplitTarget",
+      "FDistance",
+      "FLegal",
+      "GCore",
+      "Site",
+      "Ends",
+      "FLower",
+      "FSplit",
+      "GDegree",
+      "GDistance",
+      "GLegal",
+      "Upper",
+      "FGrowth",
+      "FRoad",
+      "GLower",
+      "GSplit",
+      "Final",
+      "FEnds",
+      "FSite",
+      "GGrowth",
+      "GRoad",
+      "FUpper",
+      "GEnds",
+      "GSite",
+      "FThreshold",
+      "GUpper",
+      "FResults",
+      "GThreshold",
+      "FBridge",
+      "FLimit",
+      "GResults",
+      "FMain",
+      "GLimit",
+      "GMain",
+      "PGame",
+      "PNumbers",
+      "PGrid",
+      "PTwelve",
+      "PTarget"
+    ],
+    "declaration_modules": {
+      "FP.Adj.ne": "FCore",
+      "FP.Adj.symm": "FCore",
+      "FP.Can.mono": "FLegal",
+      "FP.Can.steps": "FLegal",
+      "FP.Hop.four": "FRoad",
+      "FP.Hop.move": "FRoad",
+      "FP.Hop.pair": "FRoad",
+      "FP.Hop.refl": "FRoad",
+      "FP.Solves.more": "FThreshold",
+      "FP.Steps.frame": "FLegal",
+      "FP.Steps.trans": "FLegal",
+      "FP.arbitrary_maximum": "FThreshold",
+      "FP.arbitrary_min": "FThreshold",
+      "FP.arbitrary_spec": "FThreshold",
+      "FP.bottom_one": "FEnds",
+      "FP.bottom_two": "FEnds",
+      "FP.budget": "FRoad",
+      "FP.diameter": "FDistance",
+      "FP.eventual": "FGrowth",
+      "FP.exponential": "FResults",
+      "FP.family": "FResults",
+      "FP.finite_threshold": "FThreshold",
+      "FP.four": "FResults",
+      "FP.four_packets": "FRoad",
+      "FP.full14": "FResults",
+      "FP.gap": "FGrowth",
+      "FP.gap_at": "FGrowth",
+      "FP.goal_eccentricity": "FDistance",
+      "FP.graph_order": "FCore",
+      "FP.label_covers": "FCore",
+      "FP.label_ends": "FCore",
+      "FP.limit_ratio": "FLimit",
+      "FP.lower": "FResults",
+      "FP.miss": "FCore",
+      "FP.obstruction": "FLower",
+      "FP.original_bounds": "FBridge",
+      "FP.packet_split": "FRoad",
+      "FP.packets_add": "FRoad",
+      "FP.packets_le": "FRoad",
+      "FP.paths": "FDistance",
+      "FP.pebbling_min": "FThreshold",
+      "FP.pebbling_spec": "FThreshold",
+      "FP.positive": "FResults",
+      "FP.radius": "FDistance",
+      "FP.ratio": "FResults",
+      "FP.real_liminf": "FReal",
+      "FP.road": "FRoad",
+      "FP.same_arbitrary": "FBridge",
+      "FP.same_demand": "FBridge",
+      "FP.same_edges": "FBridge",
+      "FP.same_stack": "FBridge",
+      "FP.same_steps": "FBridge",
+      "FP.same_target": "FBridge",
+      "FP.same_threshold": "FBridge",
+      "FP.same_token": "FBridge",
+      "FP.separation": "FGrowth",
+      "FP.sharpened": "FResults",
+      "FP.sharper": "FLower",
+      "FP.site_eccentricity": "FDistance",
+      "FP.site_one": "FSite",
+      "FP.size_add": "FSplit",
+      "FP.size_demand": "FThreshold",
+      "FP.size_stack": "FThreshold",
+      "FP.size_token": "FThreshold",
+      "FP.small": "FResults",
+      "FP.smaller": "FResults",
+      "FP.solves_pair": "FLegal",
+      "FP.source_eccentricity": "FDistance",
+      "FP.source_goal_distance": "FDistance",
+      "FP.source_obstruction": "FLower",
+      "FP.splitBoard": "FSplit",
+      "FP.split_target": "FSplit",
+      "FP.stack_maximum": "FThreshold",
+      "FP.stack_two": "FThreshold",
+      "FP.support_demand": "FThreshold",
+      "FP.taking": "FSplit",
+      "FP.target_min": "FThreshold",
+      "FP.target_spec": "FThreshold",
+      "FP.threshold_exact": "FThreshold",
+      "FP.token_self": "FLegal",
+      "FP.top_one": "FEnds",
+      "FP.top_two": "FEnds",
+      "FP.twice": "FThreshold",
+      "FP.two_packets": "FRoad",
+      "FP.two_upper": "FThreshold",
+      "FP.upper": "FUpper",
+      "FP.verified": "FMain",
+      "GP.Adj.ne": "GCore",
+      "GP.Adj.symm": "GCore",
+      "GP.Can.mono": "GLegal",
+      "GP.Can.steps": "GLegal",
+      "GP.Game.Meets.more": "PGame",
+      "GP.Game.Meets.together": "PGame",
+      "GP.Game.Twelve.agrees": "PTwelve",
+      "GP.Game.Twelve.demands": "PTwelve",
+      "GP.Game.Twelve.original_maximum": "PTwelve",
+      "GP.Game.Twelve.packet_counts": "PTwelve",
+      "GP.Game.Twelve.prices": "PTwelve",
+      "GP.Game.Twelve.stack_prices": "PTwelve",
+      "GP.Game.Twelve.valid": "PTwelve",
+      "GP.Game.agrees": "PGrid",
+      "GP.Game.any_max": "PNumbers",
+      "GP.Game.bounded_ratios": "PTarget",
+      "GP.Game.demands": "PGrid",
+      "GP.Game.equivalent": "PNumbers",
+      "GP.Game.exact_size": "PGame",
+      "GP.Game.example92": "PTarget",
+      "GP.Game.extremal_lower": "PTarget",
+      "GP.Game.finite_supply": "PGame",
+      "GP.Game.from_one": "PGame",
+      "GP.Game.grid_failure": "PTarget",
+      "GP.Game.mass_add": "PGame",
+      "GP.Game.mass_bound": "PNumbers",
+      "GP.Game.mass_pile": "PGame",
+      "GP.Game.mass_unit": "PGame",
+      "GP.Game.price_spec": "PNumbers",
+      "GP.Game.prices": "PGrid",
+      "GP.Game.ratio_bound": "PNumbers",
+      "GP.Game.refutation": "PTarget",
+      "GP.Game.stack_le": "PNumbers",
+      "GP.Game.stack_max": "PNumbers",
+      "GP.Game.stack_positive": "PNumbers",
+      "GP.Game.stack_prices": "PGrid",
+      "GP.Game.twelve_failure": "PTarget",
+      "GP.Game.unitAt_self": "PGame",
+      "GP.Game.valid": "PGrid",
+      "GP.Hop.four": "GRoad",
+      "GP.Hop.move": "GRoad",
+      "GP.Hop.pair": "GRoad",
+      "GP.Hop.refl": "GRoad",
+      "GP.Solves.more": "GThreshold",
+      "GP.Steps.frame": "GLegal",
+      "GP.Steps.trans": "GLegal",
+      "GP.arbitrary_maximum": "GThreshold",
+      "GP.arbitrary_min": "GThreshold",
+      "GP.arbitrary_ratio": "GLimit",
+      "GP.arbitrary_spec": "GThreshold",
+      "GP.bottom_one": "GEnds",
+      "GP.bottom_two": "GEnds",
+      "GP.bound_limit": "GLimit",
+      "GP.diameter": "GDistance",
+      "GP.edge_count": "GDegree",
+      "GP.edge_count_8": "GDegree",
+      "GP.eventual": "GGrowth",
+      "GP.exponential": "GResults",
+      "GP.family": "GResults",
+      "GP.finite_threshold": "GThreshold",
+      "GP.floor_bound": "GGrowth",
+      "GP.four": "GResults",
+      "GP.graph_order": "GCore",
+      "GP.grid_bounds": "GMain",
+      "GP.improvement": "GLimit",
+      "GP.label_covers": "GCore",
+      "GP.label_ends": "GCore",
+      "GP.lane_packets": "GRoad",
+      "GP.limit_ratio": "GLimit",
+      "GP.losing_board": "GResults",
+      "GP.lower": "GResults",
+      "GP.miss": "GCore",
+      "GP.obstruction": "GLower",
+      "GP.packet_split": "GRoad",
+      "GP.packets_add": "GRoad",
+      "GP.packets_le": "GRoad",
+      "GP.packets_token": "GRoad",
+      "GP.paths": "GDistance",
+      "GP.pebbling_min": "GThreshold",
+      "GP.pebbling_spec": "GThreshold",
+      "GP.positive": "GResults",
+      "GP.priv_covers": "GCore",
+      "GP.priv_ends": "GCore",
+      "GP.ratio": "GResults",
+      "GP.real_liminf": "GReal",
+      "GP.road": "GRoad",
+      "GP.separation": "GGrowth",
+      "GP.site_one": "GSite",
+      "GP.size_add": "GSplit",
+      "GP.size_demand": "GThreshold",
+      "GP.size_stack": "GThreshold",
+      "GP.size_token": "GThreshold",
+      "GP.small": "GResults",
+      "GP.solves_pair": "GLegal",
+      "GP.source_goal_distance": "GDistance",
+      "GP.source_obstruction": "GLower",
+      "GP.splitBoard": "GSplit",
+      "GP.split_le": "GThreshold",
+      "GP.split_target": "GSplit",
+      "GP.stack_maximum": "GThreshold",
+      "GP.stack_two": "GThreshold",
+      "GP.support_demand": "GThreshold",
+      "GP.taking": "GSplit",
+      "GP.target_min": "GThreshold",
+      "GP.target_spec": "GThreshold",
+      "GP.threshold_exact": "GThreshold",
+      "GP.token_self": "GLegal",
+      "GP.top_one": "GEnds",
+      "GP.top_two": "GEnds",
+      "GP.twice": "GThreshold",
+      "GP.two_packets": "GRoad",
+      "GP.two_upper": "GThreshold",
+      "GP.upper": "GUpper",
+      "GP.verified": "GMain",
+      "GP.witness": "GMain",
+      "TP.Adj.ne": "CoreGraph",
+      "TP.Adj.symm": "CoreGraph",
+      "TP.Can.mono": "Legal",
+      "TP.Can.steps": "Legal",
+      "TP.Hop.four": "Road",
+      "TP.Hop.move": "Road",
+      "TP.Hop.pair": "Road",
+      "TP.Hop.refl": "Road",
+      "TP.Solves.more": "Final",
+      "TP.Steps.frame": "Legal",
+      "TP.Steps.trans": "Legal",
+      "TP.arbitrary_min": "Final",
+      "TP.arbitrary_spec": "Final",
+      "TP.bad_fails": "Final",
+      "TP.balance": "Balance",
+      "TP.bottom_one": "Ends",
+      "TP.bottom_two": "Ends",
+      "TP.budget": "Road",
+      "TP.connected": "Final",
+      "TP.counterexample": "Final",
+      "TP.degree_goal": "FDegree",
+      "TP.degree_site": "FDegree",
+      "TP.degree_src": "FDegree",
+      "TP.edge_count": "FDegree",
+      "TP.finite_threshold": "Final",
+      "TP.four_packets": "Road",
+      "TP.graph_order": "Final",
+      "TP.hurlbert_seddiq_counterexample": "Final",
+      "TP.lower": "Lower",
+      "TP.miss": "Miss",
+      "TP.original_gap": "Final",
+      "TP.packet_split": "Road",
+      "TP.packets_add": "Road",
+      "TP.packets_le": "Road",
+      "TP.pebbling_min": "Final",
+      "TP.pebbling_spec": "Final",
+      "TP.road": "Road",
+      "TP.site_one": "Site",
+      "TP.size_add": "Split",
+      "TP.size_bad": "Final",
+      "TP.size_demand": "Final",
+      "TP.size_stack": "Final",
+      "TP.size_token": "Final",
+      "TP.solves_pair": "Legal",
+      "TP.splitBoard": "Split",
+      "TP.split_lower": "Final",
+      "TP.split_target": "SplitTarget",
+      "TP.stack_maximum": "Final",
+      "TP.stack_two": "Final",
+      "TP.strong_target_false": "Final",
+      "TP.support_demand": "Final",
+      "TP.taking": "Split",
+      "TP.target_gap": "Final",
+      "TP.target_min": "Final",
+      "TP.target_spec": "Final",
+      "TP.threshold_exact": "Final",
+      "TP.token_self": "Legal",
+      "TP.top_one": "Ends",
+      "TP.top_two": "Ends",
+      "TP.two_packets": "Road",
+      "TP.two_upper": "Final",
+      "TP.upper": "Upper",
+      "TP.vertex_count": "Road",
+      "TP.weak_target_false": "Final"
+    },
+    "escape_hits": 0,
+    "external_checkers": {
+      "con_leche_declarations": 12295,
+      "con_leche_exit": 0,
+      "con_leche_mode": "verified",
+      "con_ron_declarations": 12295,
+      "con_ron_exit": 0,
+      "con_ron_mode": "verified",
+      "export_metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "exported_endpoints": 266,
+      "lean4lean_declarations": 12296,
+      "lean4lean_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "leanchecker_paranoid_exit": 0,
+      "leanexport_exit": 0,
+      "nanoda_declarations": 13266,
+      "nanoda_exit": 0,
+      "ran_live": true,
+      "replay": "PTarget --fresh",
+      "seconds": 241.314,
+      "uncompressed_sha256": "6c6b1a87ac119d64c9e42c1be8dd63dd95b42693a7572de3d892d1c157ebc299"
+    },
+    "family_declarations": [
+      "FP.Adj.ne",
+      "FP.Adj.symm",
+      "FP.Can.mono",
+      "FP.Can.steps",
+      "FP.Hop.four",
+      "FP.Hop.move",
+      "FP.Hop.pair",
+      "FP.Hop.refl",
+      "FP.Solves.more",
+      "FP.Steps.frame",
+      "FP.Steps.trans",
+      "FP.arbitrary_maximum",
+      "FP.arbitrary_min",
+      "FP.arbitrary_spec",
+      "FP.bottom_one",
+      "FP.bottom_two",
+      "FP.budget",
+      "FP.diameter",
+      "FP.eventual",
+      "FP.exponential",
+      "FP.family",
+      "FP.finite_threshold",
+      "FP.four",
+      "FP.four_packets",
+      "FP.full14",
+      "FP.gap",
+      "FP.gap_at",
+      "FP.goal_eccentricity",
+      "FP.graph_order",
+      "FP.label_covers",
+      "FP.label_ends",
+      "FP.limit_ratio",
+      "FP.lower",
+      "FP.miss",
+      "FP.obstruction",
+      "FP.original_bounds",
+      "FP.packet_split",
+      "FP.packets_add",
+      "FP.packets_le",
+      "FP.paths",
+      "FP.pebbling_min",
+      "FP.pebbling_spec",
+      "FP.positive",
+      "FP.radius",
+      "FP.ratio",
+      "FP.real_liminf",
+      "FP.road",
+      "FP.same_arbitrary",
+      "FP.same_demand",
+      "FP.same_edges",
+      "FP.same_stack",
+      "FP.same_steps",
+      "FP.same_target",
+      "FP.same_threshold",
+      "FP.same_token",
+      "FP.separation",
+      "FP.sharpened",
+      "FP.sharper",
+      "FP.site_eccentricity",
+      "FP.site_one",
+      "FP.size_add",
+      "FP.size_demand",
+      "FP.size_stack",
+      "FP.size_token",
+      "FP.small",
+      "FP.smaller",
+      "FP.solves_pair",
+      "FP.source_eccentricity",
+      "FP.source_goal_distance",
+      "FP.source_obstruction",
+      "FP.splitBoard",
+      "FP.split_target",
+      "FP.stack_maximum",
+      "FP.stack_two",
+      "FP.support_demand",
+      "FP.taking",
+      "FP.target_min",
+      "FP.target_spec",
+      "FP.threshold_exact",
+      "FP.token_self",
+      "FP.top_one",
+      "FP.top_two",
+      "FP.twice",
+      "FP.two_packets",
+      "FP.two_upper",
+      "FP.upper",
+      "FP.verified",
+      "GP.Adj.ne",
+      "GP.Adj.symm",
+      "GP.Can.mono",
+      "GP.Can.steps",
+      "GP.Game.Meets.more",
+      "GP.Game.Meets.together",
+      "GP.Game.Twelve.agrees",
+      "GP.Game.Twelve.demands",
+      "GP.Game.Twelve.original_maximum",
+      "GP.Game.Twelve.packet_counts",
+      "GP.Game.Twelve.prices",
+      "GP.Game.Twelve.stack_prices",
+      "GP.Game.Twelve.valid",
+      "GP.Game.agrees",
+      "GP.Game.any_max",
+      "GP.Game.bounded_ratios",
+      "GP.Game.demands",
+      "GP.Game.equivalent",
+      "GP.Game.exact_size",
+      "GP.Game.example92",
+      "GP.Game.extremal_lower",
+      "GP.Game.finite_supply",
+      "GP.Game.from_one",
+      "GP.Game.grid_failure",
+      "GP.Game.mass_add",
+      "GP.Game.mass_bound",
+      "GP.Game.mass_pile",
+      "GP.Game.mass_unit",
+      "GP.Game.price_spec",
+      "GP.Game.prices",
+      "GP.Game.ratio_bound",
+      "GP.Game.refutation",
+      "GP.Game.stack_le",
+      "GP.Game.stack_max",
+      "GP.Game.stack_positive",
+      "GP.Game.stack_prices",
+      "GP.Game.twelve_failure",
+      "GP.Game.unitAt_self",
+      "GP.Game.valid",
+      "GP.Hop.four",
+      "GP.Hop.move",
+      "GP.Hop.pair",
+      "GP.Hop.refl",
+      "GP.Solves.more",
+      "GP.Steps.frame",
+      "GP.Steps.trans",
+      "GP.arbitrary_maximum",
+      "GP.arbitrary_min",
+      "GP.arbitrary_ratio",
+      "GP.arbitrary_spec",
+      "GP.bottom_one",
+      "GP.bottom_two",
+      "GP.bound_limit",
+      "GP.diameter",
+      "GP.edge_count",
+      "GP.edge_count_8",
+      "GP.eventual",
+      "GP.exponential",
+      "GP.family",
+      "GP.finite_threshold",
+      "GP.floor_bound",
+      "GP.four",
+      "GP.graph_order",
+      "GP.grid_bounds",
+      "GP.improvement",
+      "GP.label_covers",
+      "GP.label_ends",
+      "GP.lane_packets",
+      "GP.limit_ratio",
+      "GP.losing_board",
+      "GP.lower",
+      "GP.miss",
+      "GP.obstruction",
+      "GP.packet_split",
+      "GP.packets_add",
+      "GP.packets_le",
+      "GP.packets_token",
+      "GP.paths",
+      "GP.pebbling_min",
+      "GP.pebbling_spec",
+      "GP.positive",
+      "GP.priv_covers",
+      "GP.priv_ends",
+      "GP.ratio",
+      "GP.real_liminf",
+      "GP.road",
+      "GP.separation",
+      "GP.site_one",
+      "GP.size_add",
+      "GP.size_demand",
+      "GP.size_stack",
+      "GP.size_token",
+      "GP.small",
+      "GP.solves_pair",
+      "GP.source_goal_distance",
+      "GP.source_obstruction",
+      "GP.splitBoard",
+      "GP.split_le",
+      "GP.split_target",
+      "GP.stack_maximum",
+      "GP.stack_two",
+      "GP.support_demand",
+      "GP.taking",
+      "GP.target_min",
+      "GP.target_spec",
+      "GP.threshold_exact",
+      "GP.token_self",
+      "GP.top_one",
+      "GP.top_two",
+      "GP.twice",
+      "GP.two_packets",
+      "GP.two_upper",
+      "GP.upper",
+      "GP.verified",
+      "GP.witness",
+      "TP.degree_goal",
+      "TP.degree_site",
+      "TP.degree_src",
+      "TP.edge_count"
+    ],
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lean_warnings": 0,
+    "live_audit_seconds": 302.58,
+    "nanoda_version": "nanoda_bin 0.4.17",
+    "package_revisions": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    "proof_lines": 5543,
+    "proof_modules": 50,
+    "reference_declarations": [
+      "TP.Adj.ne",
+      "TP.Adj.symm",
+      "TP.Can.mono",
+      "TP.Can.steps",
+      "TP.Hop.four",
+      "TP.Hop.move",
+      "TP.Hop.pair",
+      "TP.Hop.refl",
+      "TP.Solves.more",
+      "TP.Steps.frame",
+      "TP.Steps.trans",
+      "TP.arbitrary_min",
+      "TP.arbitrary_spec",
+      "TP.bad_fails",
+      "TP.balance",
+      "TP.bottom_one",
+      "TP.bottom_two",
+      "TP.budget",
+      "TP.connected",
+      "TP.counterexample",
+      "TP.finite_threshold",
+      "TP.four_packets",
+      "TP.graph_order",
+      "TP.hurlbert_seddiq_counterexample",
+      "TP.lower",
+      "TP.miss",
+      "TP.original_gap",
+      "TP.packet_split",
+      "TP.packets_add",
+      "TP.packets_le",
+      "TP.pebbling_min",
+      "TP.pebbling_spec",
+      "TP.road",
+      "TP.site_one",
+      "TP.size_add",
+      "TP.size_bad",
+      "TP.size_demand",
+      "TP.size_stack",
+      "TP.size_token",
+      "TP.solves_pair",
+      "TP.splitBoard",
+      "TP.split_lower",
+      "TP.split_target",
+      "TP.stack_maximum",
+      "TP.stack_two",
+      "TP.strong_target_false",
+      "TP.support_demand",
+      "TP.taking",
+      "TP.target_gap",
+      "TP.target_min",
+      "TP.target_spec",
+      "TP.threshold_exact",
+      "TP.token_self",
+      "TP.top_one",
+      "TP.top_two",
+      "TP.two_packets",
+      "TP.two_upper",
+      "TP.upper",
+      "TP.vertex_count",
+      "TP.weak_target_false"
+    ],
+    "sha256": {
+      "Proofs/Balance.lean": "1967eda3f125faf2360e6ee448275533a90fdcc393ff96b6fe68d788972ae9ed",
+      "Proofs/CoreGraph.lean": "94a5645d3ec854b97080614735c43be89d3798d6bc64fc8e260af687f679e0ca",
+      "Proofs/Ends.lean": "16f16c6d36a45318f46a339c56eaae9d16d081c4edd22f709ac5d0f583eba8e8",
+      "Proofs/FBridge.lean": "0959854691b6f5af92b8d6aa6aa5d9b044b92df53263ceccb620653d0d2ea25c",
+      "Proofs/FCore.lean": "9c9f744a0bd0829bc6d19aa2246a77a2a56eaf1ca8a35e531183b263fcb94383",
+      "Proofs/FDegree.lean": "9d91a407aa7f15a63b4075f7dfff75ce1c0e9bafb84cc394c7bb4f4eede7e9a6",
+      "Proofs/FDistance.lean": "8392dd859e241699874e70cad02a11ed3ae605af96cbec5adc9e6029c2189b9a",
+      "Proofs/FEnds.lean": "3ee917758eb0a3c0faaf6cb25e14bcc38fe592c816f1d975374e7ebccc4f4e80",
+      "Proofs/FGrowth.lean": "cdab599d816403494cd016b35b4c882366f1058e35149202aa0c9431f4306884",
+      "Proofs/FLegal.lean": "26f7f568a109a7c29abc94572f793403548a592b1ad819cdac077c99f7b46981",
+      "Proofs/FLimit.lean": "48b2f7283fb772c0f5cca03cf332d01e4428bc69ee2180a835b2783a9ffd0e5b",
+      "Proofs/FLower.lean": "22095bf04bd59a9146638b8fc41b8d1f91619819e03786adf6b33d6451ee0443",
+      "Proofs/FMain.lean": "8c62f4818dd0a6ea1db94809ffb17bf90e72eb93776bd4d87e8dba3845c71916",
+      "Proofs/FReal.lean": "290d147889fafb99259aeda72d0a4c81ace5100c03741769972d8226df3b0528",
+      "Proofs/FResults.lean": "6bcf6197c5db63cd2f8d1626d118e720ff1c450aeb80f58524ce389a6dcf0381",
+      "Proofs/FRoad.lean": "28d849ed5284296b800023ef6ce2c8485de62d34a1f5bfa09cd8d9f8d278289c",
+      "Proofs/FSite.lean": "84f117b41fab2bad1f37ff7495161d43a979d13da51b2ead010360f8c3f2d9de",
+      "Proofs/FSplit.lean": "e11476a307e915c83bc73f0f2336a9285e2981ef27e5ed072e67e6ee8b0243ca",
+      "Proofs/FThreshold.lean": "c431d7363ba3d79608bec50fa4b5bd9917627542e65d60b6d38d356578c40c92",
+      "Proofs/FUpper.lean": "d85b34fa6e130ec8657e9a59c0e7c022b540f884eb1f57fb50cde7fb6c5c64f6",
+      "Proofs/Final.lean": "305febe08b02b9a35ea705299e5579b2cf8a531ba5b27eecb9fad5668596b8ec",
+      "Proofs/GCore.lean": "07e216d1a0160a55ea6449dabc4506d725bdec2e01da978d8175ac8d5453f29c",
+      "Proofs/GDegree.lean": "2bfd6a467695108445cfd6e369959860e995198c969d3abaf5e190f29ff9b09b",
+      "Proofs/GDistance.lean": "be52f2e3ad3f8e56be2b8c199e4ef6c30e16180cc49a82ef56077c22359ed3ce",
+      "Proofs/GEnds.lean": "cde287320eb7e3d52c08a3cf75966d33f424c970c23a35124f0282a510a15242",
+      "Proofs/GGrowth.lean": "dc153ed8d7ad118bd0fce67eb3ef586ce6dd67c89c4432a462ab1d75de2c9c05",
+      "Proofs/GLegal.lean": "8d14f9373b677c6ceee3d702ccc2a692fea079f793937c9ff5ace70a5122d83c",
+      "Proofs/GLimit.lean": "318f70e3e446a0d9796663e93dc72cc3ad98692e1d39fe9f6005e707628fb747",
+      "Proofs/GLower.lean": "b20dbc2921a57a23c1b19524dcc7692fae1d8d773b6c325665c47f9ab35a2cb0",
+      "Proofs/GMain.lean": "400a08ac52197e86172f5cce47256269d137794c21fda253e21a4988bc01e0f4",
+      "Proofs/GReal.lean": "182ebeaaeedfbc01cc398bce86243de44cb408aa6942cf9ef7d82030fbc8ba06",
+      "Proofs/GResults.lean": "c9ce31faf958b11449ca8b446c1ec93e02cea78912b46b374a6f80caea75686b",
+      "Proofs/GRoad.lean": "6c7dc699147b36d8d18fa089f453db12e95ecac9709a7d6f3d27754038eb6fe1",
+      "Proofs/GSite.lean": "ac1f8e48cd15fad9fbe908332c64c9c9ff94f6fb06782930005ba83464558c46",
+      "Proofs/GSplit.lean": "445ee730af4a187ea4b1a2259ff43eae8500397ca8d712bda918e17e2a3c9297",
+      "Proofs/GThreshold.lean": "7a6998246f4cb046fec863d1aed96a117f4b0c596ac802d47d7776cc69b782ae",
+      "Proofs/GUpper.lean": "e97f76a4963a0f64ea8d343e9a4e9238081ad9e7ee88f5f75b7579b5f575201a",
+      "Proofs/Legal.lean": "385e0fe0763fa5a97be0fd81925b10c142c965e4a5aaedfddf6d85ed25dcabf6",
+      "Proofs/Lower.lean": "69524fa64020916631e15844470295deadc3b8e75959c2bab37c73b998c7706a",
+      "Proofs/Miss.lean": "fd077e0aadbca79ef3a4a64e73e9821233f75f3d9c5ed54413f7c85423a95122",
+      "Proofs/PGame.lean": "9ce770315b3d81614882922dfee252fc29357b0091b4e2384c4859422764fec6",
+      "Proofs/PGrid.lean": "b909cbb3c5f0510f0d1e214df982eb517eb099e52b2791908dc19c606139e154",
+      "Proofs/PNumbers.lean": "4f4680ec355ddd5121cdfa75872941cbc07a3e7fab1cb4fbd8763f50e2b96d2a",
+      "Proofs/PTarget.lean": "24f50908bf34eb670ee75263a25a9ca6ec136def4ca2b2ed5ab09ee2bfe3d1b3",
+      "Proofs/PTwelve.lean": "b8b93a9af13c8a837a346e28ea9fa2db76e976770dc262836cc0a1fc19322fe3",
+      "Proofs/Road.lean": "ae9dadbc64501df29a0760639fcd9f2f480e91a806c45ef2724c0a1354c747f4",
+      "Proofs/Site.lean": "a1315c1b4ac4ecc7722c4e7972c970a2441665364abe3029a507f71a36dbf7a8",
+      "Proofs/Split.lean": "d8cc48976a7304cbc4af9453971e3a56bb4918052f90f569ce064308ed37897e",
+      "Proofs/SplitTarget.lean": "71cbb32d49f78e785b5895f66c1fa679876082a33944ed050941cbb918b4c6f2",
+      "Proofs/Upper.lean": "5141354fb096ed28a652a966a7a18c37a859ff55d454472716c1ebb43c16a0f1",
+      "checks/TargetPebblingAudit.lean": "2719556bc8f48f1a1c0a155b1fa1ad59031ac721d2c7d4ed74f54bea36979fff",
+      "checks/nanoda.json": "c6b8086a00206b95002ea3e62acca7d1e1a3896fdf3632a0e11ebf953d7dc35d",
+      "checks/verify_lean.py": "24a10c5f125f5d687f1d72277caeead2b6987cf12ed3456cc4a926e683b2015f",
+      "lake-manifest.json": "710ebbfecf70a9bdde1a1e9550c805c579adae7b6470595989d2f75ed09cb9ca",
+      "lakefile.toml": "ad3f9f08b7dc6cbbcf02eb919829711fe6f2685effed9f26b0bbfcb11396b27a",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "tool_sha256": {
+      "con-leche": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanchecker-paranoid": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "total_lean_files_scanned": 51,
+    "verified_at_utc": "2027-01-01T12:58:13.908861+00:00"
+  },
+  "run": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_sha": "070a03de8b1836f33018d18c9b3d6068bd49e10a",
+    "id": 53140589849,
+    "run_attempt": 1,
+    "run_number": 15,
+    "status": "completed",
+    "updated_at": "2027-01-01T12:58:17Z",
+    "verified_at_utc": "2027-01-01T12:58:13.908861+00:00"
+  }
+}
